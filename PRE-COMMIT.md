@@ -30,6 +30,9 @@ leave the change uncommitted.
   git ls-files --cached --ignored --exclude-standard -- .github/workflows/ results/
   ```
 
+- [ ] **Result template:** Confirm new and changed result folders follow
+  [RESULT-TEMPLATE.md](RESULT-TEMPLATE.md). Keep draft status explicit; do
+  not commit placeholder results or duplicate layouts.
 - [ ] **Paper abstract:** Include the paper’s abstract in each result README.
   Compare it with the current authorized manuscript, preserving its wording
   and mathematical claims. Formatting may change for Markdown. Do not add

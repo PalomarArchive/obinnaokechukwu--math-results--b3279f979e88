@@ -7,4 +7,5 @@ owner makes the repository public and submits selected results to Palomar.
 | --- | --- |
 | [Local density of sets with unique sums](results/unique-sums-local-density/) | Original Lean proof complete; Palomar package in preparation. |
 
-Before making a commit, follow the [pre-commit checklist](PRE-COMMIT.md).
+Use the [result template](RESULT-TEMPLATE.md) for every project, and the
+[pre-commit checklist](PRE-COMMIT.md) before every commit.

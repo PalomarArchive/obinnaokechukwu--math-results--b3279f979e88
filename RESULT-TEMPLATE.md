@@ -1,0 +1,71 @@
+# Result template
+
+Use this template for every result in this repository. Use one folder per
+paper or independently submitted result. A paper's related headline theorems
+can share one project; unrelated results should have separate folders.
+
+## Project layout
+
+```text
+results/<result-slug>/
+  README.md
+  lean-toolchain
+  lakefile.toml
+  lake-manifest.json
+  Challenge.lean
+  Solution.lean
+  comparator.json
+  formalization.yaml
+  <ProofNamespace>/
+    ... .lean
+  scripts/                    # only if intentionally added and reviewed
+```
+
+- Use a stable lowercase slug. Keep the Lake project and toolchain pins in the
+  result directory. A necessary `lakefile.lean` may replace `lakefile.toml`,
+  but do not include both. Commit the resolved dependency manifest.
+- Give every Lean source the required `module` header, except Lakefiles
+  exempted by Palomar. Keep files within Palomar's current limits. The
+  Challenge must be a small, auditable statement surface using only permitted
+  imports; the Solution must prove the same declarations without depending on
+  Challenge placeholders. The proof modules belong under their Lean namespace.
+- Name the advertised declarations explicitly in `comparator.json`. Fill
+  `formalization.yaml` with accurate scope, sources, provenance, automation,
+  and review. Consult the [official starter](https://github.com/PalomarRegistry/PalomarTemplate)
+  for the current formats. Use its conventions, not its toy code or workflows.
+- Before the port is ready, commit only the verified subset of this layout.
+  Do not add empty proof files, example theorems, dummy metadata, manifests
+  unrelated to the real build, or a fake passing Comparator configuration.
+- Do not add manuscripts, GitHub Actions workflows, or generated build outputs.
+  Only deliberately added scripts belong in `scripts/`. The owner chooses
+  the single repository-root license, makes the repo public, and submits.
+
+## README template
+
+Use these headings and replace each placeholder with the actual information:
+
+```markdown
+# [Paper title]
+
+[Author name.]
+
+## Abstract
+
+[Exact paper abstract. Adapt LaTeX notation to Markdown without changing the
+wording or mathematical claims.]
+
+## Palomar status
+
+[Say whether the result is in preparation or has passed local Comparator.
+Name the proved statements and state what still remains. A proof checked on
+an older toolchain is not evidence that the Palomar port has passed.]
+
+## Local verification
+
+[Give the pinned toolchain, commands actually run, and what they checked.
+Mark any pending commands as pending. Use local checks, not GitHub Actions.]
+```
+
+Before committing, follow [PRE-COMMIT.md](PRE-COMMIT.md). When the owner is
+ready to submit, use the public repo, exact full commit SHA, and
+`results/<result-slug>/comparator.json` in [Palomar Submit](https://submit.palomar-registry.org/).

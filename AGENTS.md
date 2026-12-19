@@ -29,6 +29,9 @@ Do not run GitHub Actions for this repository.
 
 ## Result contents
 
+Use [RESULT-TEMPLATE.md](RESULT-TEMPLATE.md) for every new result. Reuse its
+layout and README headings when updating existing results.
+
 Keep result directories to Lean source and files required by Lake or Palomar.
 Put scripts deliberately approved for this repo in root `scripts/` or the
 result’s `scripts/`. Review them under the pre-commit checklist. Do not add

@@ -29,7 +29,9 @@ Lean 4.35.0; port the proof modules and recheck them on the matched Mathlib
 release. Do not interpret the toolchain file as proof of a successful port.
 
 The selected project directory will be `results/unique-sums-local-density`.
-Before marking it ready:
+## Local verification
+
+Palomar-port verification is pending. Before marking the project ready:
 
 1. Pin the Mathlib commit and Lake manifest in this directory; build locally.
 2. Put the faithful statement surface in `Challenge.lean` and the corresponding
