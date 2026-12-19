@@ -21,7 +21,7 @@ We determine the cost in noiseless bits of preserving all zero-error
 distinctions and prove that every pointwise minimal spectral point
 is multiplicative under the lexicographic product.
 
-**Paper:** No public manuscript link verified.
+**Paper:** [Hexagon](https://hexagonmath.org/2612.03806v1)
 
 ## Original problem sources
 
