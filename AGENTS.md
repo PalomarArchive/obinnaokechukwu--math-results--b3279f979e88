@@ -4,7 +4,8 @@
 
 Complete the [required pre-commit checklist](PRE-COMMIT.md) before any local
 commit, including commits you do not intend to push. If any check fails,
-do not commit. The owner handles public visibility and Palomar submissions.
+do not commit. The owner controls repository visibility and makes the final
+Palomar registration decision.
 
 ## Git identity
 

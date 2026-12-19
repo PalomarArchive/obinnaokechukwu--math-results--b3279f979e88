@@ -57,11 +57,12 @@ leave the change uncommitted.
   Deliberate holes belong only in the statement-only `Challenge.lean` and must
   have a proved Solution counterpart at submission. Never infer that a theorem
   or its Palomar package is complete from a partial or skipped check.
-- [ ] **Release boundary:** Do not change repository visibility or submit
-  anything to Palomar. The owner handles those actions manually. Before a push,
-  verify the origin and that `gh api user --jq .login` is
+- [ ] **Release boundary:** Do not change repository visibility or register
+  a result with Palomar. Start Palomar verification only for an exact snapshot
+  the owner approved, following [AGENTS.md](AGENTS.md#palomar-submissions).
+  Before a push, verify the origin and that `gh api user --jq .login` is
   `obinnaokechukwu`. Verify the pushed commit and files on GitHub. Do not use
-  GitHub Actions or rewrite shared history.
+  GitHub Actions on this repository or rewrite shared history.
 
 A release-ready snapshot also needs the owner-selected root license. Palomar
 scans all Lean source in the snapshot, not only the selected project.
