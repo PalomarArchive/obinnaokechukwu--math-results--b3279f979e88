@@ -24,9 +24,20 @@ git config --local user.name obinnaokechukwu
 git config --local user.email obinnaokechukwu@users.noreply.github.com
 ```
 
-Do not change repository visibility or submit results to Palomar. Publish
-only locally verified results explicitly authorized by the owner.
-Do not run GitHub Actions for this repository.
+Do not change repository visibility. Publish only locally verified results
+explicitly authorized by the owner. Do not run GitHub Actions for this repository.
+
+## Palomar submissions
+
+Use the same GitHub account, `obinnaokechukwu`, for Palomar verification and
+submission. Do not use the `nonibytes` account or sign in through the browser
+on the owner’s behalf. Verify the authenticated account before any action.
+
+Before starting verification, obtain the owner’s approval of the exact
+repository, commit SHA, Comparator configuration path, and authorization
+relationship. Use Palomar’s official agent procedure. Do not add workflows to
+this repository; obtain separate approval for any external CI preflight.
+The owner makes the final, permanent Palomar registration decision.
 
 ## Result contents
 
