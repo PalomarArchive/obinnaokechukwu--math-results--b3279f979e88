@@ -3,9 +3,10 @@
 Use this template for every result in this repository. Use one folder per
 paper or independently submitted result. A paper's related headline theorems
 can share one project; unrelated results should have separate folders. Add it
-to the root README table with the next unused result number and a link to
-the original problem source. Keep existing numbers stable. Prefer the primary
-source and include a page, conjecture, or problem number when known.
+to the root README table with the next unused result number and a short link
+to the original problem source, such as author and year. Keep existing
+numbers stable. Put full citations and additional sources in the result README;
+link to the original page or problem when available.
 
 ## Project layout
 
@@ -56,6 +57,11 @@ Use these headings and replace each placeholder with the actual information:
 
 [Exact paper abstract. Adapt LaTeX notation to Markdown without changing the
 wording or mathematical claims.]
+
+## Original problem sources
+
+[Link to the primary problem source and give its equation, problem number, or
+page when available. List any additional original sources here.]
 
 ## Palomar status
 
