@@ -30,6 +30,10 @@ leave the change uncommitted.
   git ls-files --cached --ignored --exclude-standard -- .github/workflows/ results/
   ```
 
+- [ ] **Paper abstract:** Include the paper’s abstract in each result README.
+  Compare it with the current authorized manuscript, preserving its wording
+  and mathematical claims. Formatting may change for Markdown. Do not add
+  the manuscript itself just to supply the abstract.
 - [ ] **Staged review:** Run `git diff --cached --name-status`,
   `git diff --cached --stat`, `git diff --cached --check`, and read the full
   `git diff --cached`. Inspect new files, renames, symlinks, binaries, and
