@@ -1,0 +1,121 @@
+version: v0.4
+project:
+  name: Independent blow-ups and the asymptotic spectrum of graphs
+  description: Lean formalization of a sharp independent blow-up ratio, the outer-lexicographic
+    multiplicativity criterion, and the relation between spectral separation and auxiliary
+    independence tests.
+  authors:
+  - Obinna Okechukwu
+  license: Apache-2.0
+  responsible_maintainers:
+  - Obinna Okechukwu
+classification:
+  arxiv:
+  - math.CO
+  - math.IT
+  msc2020:
+  - 05C69
+  - 94A05
+sources:
+- title: Independent blow-ups and the asymptotic spectrum of graphs
+  authors:
+  - Obinna Okechukwu
+  type: manuscript
+  relationship: formalizes
+- title: A unified construction of semiring-homomorphic graph invariants
+  authors:
+  - Tobias Fritz
+  contributors:
+  - name: David Roberson
+    role: problem proposer
+  type: article
+  location: https://arxiv.org/abs/1901.01090v3
+  id: 10.1007/s10801-020-00983-y
+  relationship: background
+  note: Problem 6.10 (6.9 in arXiv v1) and the non-density context.
+- title: Probabilistic refinement of the asymptotic spectrum of graphs
+  authors:
+  - Péter Vrana
+  type: article
+  location: https://arxiv.org/abs/1903.01857
+  id: 10.1007/s00493-020-4324-5
+  relationship: background
+  note: Lexicographic multiplicativity discussion in Section 4.4.
+status:
+  scope: Nine named statements from the manuscript, preserving all 62 mathematical
+    modules. The pentagon witness is existential in the spectral point, and equality
+    of the auxiliary independence tests is not equality of graph spectra.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: ChatGPT Dot
+    tool_setup: AI-assisted exact source adaptation and local Lean and statement-comparison
+      checks.
+  notes: The precise model names for original formalization were not recorded here.
+fidelity:
+  divergences: The criterion uses the canonical statement over every inner graph,
+    including the empty graph, which does not change the nonempty criterion. No computational
+    construction of the strict spectral witness is asserted.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Independent automated statement-fidelity reviewer
+  notes: Compared 37 definitions and structures and all nine statements to the canonical
+    source and the manuscript, including the role of both ingredients in the separation.
+    No external human peer review claimed.
+alignment:
+  namespace: GraphSpectrum
+  statements:
+  - source: Theorem 1.1
+    lean: GraphSpectrum.ratio
+    module: GraphSpectrum.Ratio
+    status: proved
+    note: Limit, least upper bound, and attained finite maxima.
+  - source: Corollary 1.2, criterion
+    lean: GraphSpectrum.criterion
+    module: GraphSpectrum.Ratio
+    status: proved
+    note: Outer-multiplicativity equivalence.
+  - source: Theorem 1.4
+    lean: GraphSpectrum.minimal_products
+    module: GraphSpectrum.Minimal
+    status: proved
+    note: Global comparison and multiplicativity of minimal points.
+  - source: Theorem 1.5
+    lean: GraphSpectrum.blowup_rate
+    module: GraphSpectrum.Rate
+    status: proved
+    note: Exact asymptotic extra-bit rate and one reverse label.
+  - source: Corollary 1.2, pentagon
+    lean: GraphSpectrum.pentagon_ratio
+    module: GraphSpectrum.Witnesses
+    status: proved
+    note: Exact pentagon supremum.
+  - source: Section 6.2
+    lean: GraphSpectrum.pentagon_witnesses
+    module: GraphSpectrum.Witnesses
+    status: proved
+    note: Existential spectral witnesses at the explicit tag sizes.
+  - source: Corollary 1.3
+    lean: GraphSpectrum.fritz_not_dense
+    module: GraphSpectrum.Fritz
+    status: proved
+    note: Failure of density and exhaustiveness.
+  - source: Lemma 4.1
+    lean: GraphSpectrum.sampling
+    module: GraphSpectrum.Sampling
+    status: proved
+    note: Exact weighted sampling inequality with its original hypotheses.
+  - source: Section 3
+    lean: GraphSpectrum.independence_counts
+    module: GraphSpectrum.Counts
+    status: proved
+    note: Equality after strong product with every auxiliary graph for positive powers.
+acknowledgements: Lean, Mathlib, and the Palomar template.

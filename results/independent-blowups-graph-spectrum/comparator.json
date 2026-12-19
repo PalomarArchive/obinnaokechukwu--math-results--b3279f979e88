@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GraphSpectrum.ratio",
+    "GraphSpectrum.criterion",
+    "GraphSpectrum.minimal_products",
+    "GraphSpectrum.blowup_rate",
+    "GraphSpectrum.pentagon_ratio",
+    "GraphSpectrum.pentagon_witnesses",
+    "GraphSpectrum.fritz_not_dense",
+    "GraphSpectrum.sampling",
+    "GraphSpectrum.independence_counts"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
