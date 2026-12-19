@@ -3,10 +3,11 @@
 Use this template for every result in this repository. Use one folder per
 paper or independently submitted result. A paper's related headline theorems
 can share one project; unrelated results should have separate folders. Add it
-to the root README table with the next unused result number and a short link
-to the original problem source, such as author and year. Keep existing
-numbers stable. Put full citations and additional sources in the result README;
-link to the original page or problem when available.
+to the root README table in the order No., Date, Project, Source. Use the
+next unused result number and the date the verified project was added, in
+`YYYY-MM-DD` format. Keep existing numbers and dates stable. Keep the source
+link short, such as author and year. Put full citations, additional sources,
+and submission status in the result README.
 
 ## Project layout
 
