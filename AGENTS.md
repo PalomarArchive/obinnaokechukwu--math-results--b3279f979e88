@@ -26,3 +26,9 @@ git config --local user.email obinnaokechukwu@users.noreply.github.com
 
 Keep this repository private unless the owner explicitly authorizes publishing.
 Do not run GitHub Actions for this repository.
+
+## Result contents
+
+Keep result directories to Lean source and files required by Lake or Palomar.
+Do not add manuscripts, paper build scripts, GitHub Actions workflows,
+or generated build artifacts.

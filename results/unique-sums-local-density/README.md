@@ -1,6 +1,6 @@
 # Local density of sets with unique sums
 
-Obinna Okechukwu. [Read the LaTeX manuscript](paper/unique-sums-local-density.tex).
+Obinna Okechukwu. This directory holds the Lean formalization and its submission configuration.
 
 The paper constructs a pair with unique sums and positive counts in all short
 relative intervals, characterizes the simultaneous dyadic-shell count profiles,
@@ -27,9 +27,3 @@ Before marking it ready:
 5. After the owner makes the repository public, submit this project's
    `comparator.json` with the exact pushed 40-character commit SHA.
    See [Palomar's submission guide](https://palomar-registry.org/how-to-submit).
-
-## Build the manuscript
-
-From this directory, copy the standalone TeX file to a clean build directory
-and run `pdflatex -no-shell-escape -halt-on-error unique-sums-local-density.tex`
-three times. The PDF is a build output, not part of this source snapshot.
