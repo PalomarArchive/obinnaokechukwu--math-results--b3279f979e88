@@ -21,6 +21,8 @@ We determine the cost in noiseless bits of preserving all zero-error
 distinctions and prove that every pointwise minimal spectral point
 is multiplicative under the lexicographic product.
 
+**Paper:** No public manuscript link verified.
+
 ## Original problem sources
 
 - Roberson’s question in Fritz, [*A unified construction of semiring-homomorphic graph invariants*, Problem 6.10](https://arxiv.org/pdf/1901.01090v3#page=23).

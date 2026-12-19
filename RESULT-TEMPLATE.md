@@ -7,7 +7,8 @@ to the root README table in the order No., Date, Project, Source. Use the
 next unused result number and the date the verified project was added, in
 `YYYY-MM-DD` format. Keep existing numbers and dates stable. Keep the source
 link short, such as author and year. Put full citations, additional sources,
-and submission status in the result README.
+paper links, and submission status in the result README. Do not add a paper
+column to the index.
 
 ## Project layout
 
@@ -49,7 +50,12 @@ results/<result-slug>/
 ## README template
 
 Put the abstract immediately after the title. Keep authorship in the submission
-metadata rather than a separate introductory line. Use these headings:
+metadata rather than a separate introductory line. After the abstract, add
+one short **Paper:** line. Use separate links labeled **Hexagon** and
+**arXiv** when both host this paper, or list only the one that does. Verify
+the title, authors, and version. If no public manuscript link is verified,
+say so without linking an unpublished draft or using the original problem
+source as a substitute. Use these headings:
 
 ```markdown
 # [Paper title]
@@ -58,6 +64,8 @@ metadata rather than a separate introductory line. Use these headings:
 
 [Exact paper abstract. Adapt LaTeX notation to Markdown without changing the
 wording or mathematical claims.]
+
+**Paper:** [Hexagon](<versioned record URL>) · [arXiv](<versioned abstract URL>)
 
 ## Original problem sources
 

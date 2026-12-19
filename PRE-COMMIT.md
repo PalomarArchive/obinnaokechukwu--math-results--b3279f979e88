@@ -42,7 +42,10 @@ leave the change uncommitted.
 - [ ] **Paper abstract:** Include the paper’s abstract in each result README.
   Compare it with the current authorized manuscript, preserving its wording
   and mathematical claims. Formatting may change for Markdown. Do not add
-  the manuscript itself just to supply the abstract.
+  the manuscript itself just to supply the abstract. Include one compact
+  **Paper:** line in the result README. Link both verified versions if the
+  same paper is on Hexagon and arXiv, or just the available version. Keep
+  paper links out of the root table and separate from original sources.
 - [ ] **Staged review:** Run `git diff --cached --name-status`,
   `git diff --cached --stat`, `git diff --cached --check`, and read the full
   `git diff --cached`. Inspect new files, renames, symlinks, binaries, and

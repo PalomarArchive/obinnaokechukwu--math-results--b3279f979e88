@@ -23,6 +23,8 @@ these separate worst cases. They need not occur on the same input,
 so the bound does not determine the worst running time of adaptive
 Shellsort.
 
+**Paper:** [Hexagon](https://hexagonmath.org/2612.03996v1)
+
 ## Original problem sources
 
 - Plaxton and Suel, [*Lower Bounds for Shellsort* (1997)](https://doi.org/10.1006/jagm.1996.0825), the earlier lower bound for arbitrary increment sequences.

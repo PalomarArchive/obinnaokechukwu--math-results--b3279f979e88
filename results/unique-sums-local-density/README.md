@@ -19,6 +19,8 @@ $\mathrm{IN}\le5(2-\mathrm{SP})^{1/4}$ and show that no larger exponent is possi
 This disproves the conjectural square-root bound in Fang and Sándor's
 Problem 1.5.
 
+**Paper:** [Hexagon](https://hexagonmath.org/2612.04272v1)
+
 ## Original problem sources
 
 - Erdős and Freud, *On Disjoint Sets of Differences* (1984), [p. 109, equation (26)](https://www.renyi.hu/~p_erdos/1984-10.pdf#page=11).

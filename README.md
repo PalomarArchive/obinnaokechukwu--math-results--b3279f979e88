@@ -1,6 +1,7 @@
 # Math results
 
-One self-contained Lean project per paper or result.
+One self-contained Lean project per paper or result. Published paper links
+are in each project’s README.
 
 | No. | Date | Project | Source |
 | ---: | --- | --- | --- |
