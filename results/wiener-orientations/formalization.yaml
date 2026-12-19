@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Every orientation can be forced at the minimum Wiener index
+  description: >-
+    Lean proofs of a universal orientation-forcing host, gaps from acyclic
+    orientations, odd-subdivision identities, and a graph threshold reduction
+    with a certified finite verifier.
+  authors: [Obinna Okechukwu]
+  license: Apache-2.0
+  responsible_maintainers: [Obinna Okechukwu]
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C12, 05C20, 05C85]
+sources:
+  - title: Every orientation can be forced at the minimum Wiener index
+    authors: [Obinna Okechukwu]
+    type: manuscript
+    location: https://hexagonmath.org/2612.03268v1
+    id: hexagon:2612.03268v1
+    relationship: formalizes
+  - title: Some remarks on Wiener index of oriented graphs
+    authors: [Martin Knor, Riste Škrekovski, Aleksandra Tepeh]
+    type: article
+    location: https://doi.org/10.1016/j.amc.2015.10.033
+    id: 10.1016/j.amc.2015.10.033
+    relationship: background
+    note: Conjecture 11 about acyclic minimizers.
+  - title: Some simplified NP-complete graph problems
+    authors: [Michael R. Garey, David S. Johnson, Larry Stockmeyer]
+    type: article
+    location: https://doi.org/10.1016/0304-3975(76)90059-1
+    id: 10.1016/0304-3975(76)90059-1
+    relationship: background
+    note: The source Max Cut hardness premise is explicit in the original word-model completion theorems.
+  - title: Orienting graphs to optimize reachability
+    authors: [S. Louis Hakimi, Edward F. Schmeichel, Neal E. Young]
+    type: article
+    location: https://arxiv.org/abs/cs/0205042
+    id: 10.1016/S0020-0190(97)00129-4
+    relationship: background
+    note: Historical reachable-pair facts are explicit hypotheses, not independently proved by this project.
+status:
+  scope: >-
+    Eight named graph and certificate statements have canonical source proofs.
+    All 30 mathematical modules are retained. The separate word-model
+    completeness theorems assume the named Max Cut hardness premise.
+    The fixed-girth test bound is not a polynomial-time certificate search.
+    Stock Lean and Comparator with Lean, NanoDa, and con-ron passed.
+    Not submitted to Palomar.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: ChatGPT Dot
+      tool_setup: AI-assisted mechanical source adaptation and static declaration mapping.
+  notes: The port’s standalone axiom audit checked all eight targets. The original formalization model names are not recorded here.
+fidelity:
+  divergences: >-
+    The compared scope does not claim machine-model-independent NP-completeness.
+    The retained completion theorems use the canonical normalized-input word model and
+    an explicit Max Cut hypothesis. The historical reachability statements retain their cited premises.
+review:
+  status: agent-reviewed
+  reviewers: [Independent automated statement-fidelity reviewer]
+  notes: >-
+    Source review checked all eight targets and the versioned abstract against
+    the canonical manuscript and Lean source. The final port uses identical
+    explicit route eliminators and proof witnesses on both sides of Comparator.
+    The stock build, axiom audit, and three local kernels passed. No human or
+    Palomar editorial review is claimed.
+alignment:
+  namespace: WienerOrientations
+  statements:
+    - source: Theorem 1
+      lean: WienerOrientations.forcing
+      module: WienerOrientations.Host
+      status: proved
+      note: Universal induced host with distance preservation, a unique reversal pair and the specified gap.
+    - source: Corollary 5.1
+      lean: WienerOrientations.cycle_gap
+      module: WienerOrientations.Cycle
+      status: proved
+      note: Three-colorable diameter-two host with the stated connectivity and acyclic gap.
+    - source: Section 5, explicit example size
+      lean: WienerOrientations.Small.example_size
+      module: WienerOrientations.Small
+      status: proved
+      note: The literal example has 18,496 vertices.
+    - source: Section 5, explicit example
+      lean: WienerOrientations.Small.explicit_example
+      module: WienerOrientations.Small
+      status: proved
+      note: The minimum excess is 3,681 and both minimizers are cyclic.
+    - source: Theorem 6.1
+      lean: WienerOrientations.odd_subdivision
+      module: WienerOrientations.Subdivision
+      status: proved
+      note: Odd subdivision lengths of at least three may vary by edge.
+    - source: Corollary 6.2, graph threshold reduction
+      lean: WienerOrientations.cut_decision
+      module: WienerOrientations.Complexity
+      status: proved
+      note: Graph-level reduction and exact threshold equivalence, not the separate machine-model completeness assertion.
+    - source: Certificate verification, exact characterization
+      lean: WienerOrientations.Verification.result
+      module: WienerOrientations.Verification
+      status: proved
+      note: A passing certificate exists exactly at the stated graph and threshold condition.
+    - source: Certificate verification, fixed-girth test count
+      lean: WienerOrientations.Verification.test_bound
+      module: WienerOrientations.Verification
+      status: proved
+      note: Counts the tests on a certificate and does not bound search.
+acknowledgements: Lean, Mathlib, and the Palomar template.

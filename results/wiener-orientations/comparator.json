@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WienerOrientations.forcing",
+    "WienerOrientations.cycle_gap",
+    "WienerOrientations.odd_subdivision",
+    "WienerOrientations.cut_decision",
+    "WienerOrientations.Verification.result",
+    "WienerOrientations.Verification.test_bound",
+    "WienerOrientations.Small.example_size",
+    "WienerOrientations.Small.explicit_example"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
