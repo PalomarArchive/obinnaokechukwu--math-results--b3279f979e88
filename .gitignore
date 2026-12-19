@@ -1,0 +1,14 @@
+.lake/
+*.olean
+*.ilean
+*.c.o
+*.trace
+__pycache__/
+.venv/
+.env
+.env.*
+.DS_Store
+*.aux
+*.log
+*.out
+*.synctex.gz

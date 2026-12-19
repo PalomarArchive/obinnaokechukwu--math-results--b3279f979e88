@@ -1,5 +1,13 @@
 # Repository instructions
 
+## Before every commit
+
+Complete the [required pre-commit checklist](PRE-COMMIT.md) before any local
+commit, including commits you do not intend to push. If any check fails,
+do not commit. The owner handles public visibility and Palomar submissions.
+
+## Git identity
+
 **All commits to this repository must be made as `obinnaokechukwu`.**
 Use this identity for both the Git author and the committer. If either identity
 is different, do not commit.

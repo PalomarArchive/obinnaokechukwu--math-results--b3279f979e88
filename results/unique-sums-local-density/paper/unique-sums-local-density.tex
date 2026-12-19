@@ -1,0 +1,809 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\pdftrailerid{}\fi
+\hypersetup{pdftitle={Local density of sets with unique sums},
+ pdfauthor={Obinna Okechukwu},pdfsubject={Additive number theory},
+ pdfkeywords={unique sums, disjoint differences, short intervals, binary digits}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\nuTwo}{\nu_2}
+\newcommand{\SP}{\mathrm{SP}}
+\newcommand{\IN}{\mathrm{IN}}
+\newcommand{\lowdens}{\underline d}
+\newcommand{\D}{\mathcal D}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{Local density of sets with unique sums}
+\author{Obinna Okechukwu}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ and $B$ be sets of positive integers for which a sum $a+b$
+determines its summands. We construct such a pair with $B=2A$ for which
+every interval $(x,(1+c)x]$ contains at least $\eta_c\sqrt x$ elements
+of each set, for every fixed $c>0$ and all sufficiently large $x$.
+This disproves a 1984 conjecture of Erd\H os and Freud.
+For $r$ sets whose counts in $[x,2x)$ have orders $x^{\alpha_i}$
+with $\sum_i\alpha_i=1$, we characterize all simultaneous lower bounds
+on dyadic cell counts: the normalized demands at each fixed cell length
+must have uniformly bounded sum. This gives the sharp gap order
+$x^{1-\alpha_i}\log x$ and permits a sumset of lower density arbitrarily
+close to one.
+Finally, write $\SP=\limsup A(x)B(x)/x$ and
+$\IN=\liminf\min\{A(x),B(x)\}/\sqrt x$. We prove
+$\IN\le5(2-\SP)^{1/4}$ and show that no larger exponent is possible.
+This disproves the conjectural square-root bound in Fang and S\'andor's
+Problem~1.5.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Disjoint difference sets, unique sums, short intervals.\par
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11B13; secondary 11B34, 11B05.
+
+\section{Introduction}
+A family $A_1,\dots,A_r$ of sets of integers has \emph{unique sums} if
+the map $(a_1,\dots,a_r)\mapsto a_1+\cdots+a_r$ is injective on
+$A_1\times\cdots\times A_r$. For two nonempty sets this says exactly
+that $(A-A)\cap(B-B)=\{0\}$. We write $A(x)=\#\{a\in A:a\le x\}$ for
+real $x$. A short interval will usually mean one whose length is a
+specified fraction of its left endpoint.
+
+Can $A$ and $B$ both contain on the order of $\sqrt x$ elements up to
+$x$? Erd\H os and Freud \cite[pp.~99--100]{EF} answered this earlier
+question of Erd\H os and Graham \cite{EG} by assigning the even binary
+positions to $A$ and the odd positions to $B$; the same example is
+recorded in \cite[p.~389]{EFH}. The digits make the summands
+recoverable, but they also leave large gaps. Erd\H os and Freud \cite[p.~109]{EF} showed that if
+$\liminf_{x\to\infty}B(x)/\sqrt x>0$, then for each $\varepsilon>0$
+one can choose $c>0$ such that for infinitely many $x$,
+\[
+                   A((1+c)x)-A(x)<\varepsilon\sqrt x
+                   \qquad\text{(their (25)).}
+\]
+Here $c$ may depend on $\varepsilon$. In (26) they proposed a stronger
+joint estimate at a fixed relative length: for some fixed $c>0$, along
+a sequence $x\to\infty$,
+\[
+    [A((1+c)x)-A(x)]+[B((1+c)x)-B(x)]=o(\sqrt x).
+\]
+Theorem~\ref{thm:local} disproves the stronger estimate: both increments
+can be bounded below by positive multiples of $\sqrt x$ for every fixed
+$c>0$ and all sufficiently large $x$.
+
+\begin{theorem}\label{thm:local}
+There is an infinite set $A$ of positive integers such that $A$ and
+$B=2A=\{2a:a\in A\}$ have unique sums. For every $c>0$ there are
+$\eta_c>0$ and $x_c$ such that for all real $x\ge x_c$,
+\[
+ \min\{A((1+c)x)-A(x),\, B((1+c)x)-B(x)\}\ge\eta_c\sqrt x.
+\]
+Moreover $A(x)\asymp B(x)\asymp\sqrt x$.
+\end{theorem}
+
+Assigning each binary position to just one summand does more than
+give unique sums: if no other bits are constrained, every nonnegative
+integer has a representation. Such additive systems were classified by
+de Bruijn \cite{deBruijn}; see Nathanson \cite{Nathanson} and, for two
+sets, Fang and S\'andor \cite{FSSum}. We instead prescribe local counts.
+These constraints change the digits, but the proportion of missing sums
+can still be made arbitrarily small.
+
+Our second result characterizes the local demands that a regular family
+can meet simultaneously. Demands on cells with the same absolute length
+must have a bounded normalized sum across heights; no other restriction
+is needed beyond admissibility. This gives the sharp logarithmic factor
+in the best possible gap order and permits lower density arbitrarily
+close to one. Our third result concerns arbitrary pairs with unique
+sums, with no regularity assumption. If the upper limiting product rate
+$\SP$ is close to its maximum $2$, then the lower limiting rate $\IN$ of
+the smaller count is at most a constant times $(2-\SP)^{1/4}$. The
+exponent $1/4$ cannot be increased.
+
+Section~\ref{sec:direct} gives the explicit set and its double and
+isolates the uniqueness principle. Sections~\ref{sec:budget}
+and \ref{sec:construction} prove the two directions of the criterion;
+Section~\ref{sec:consequences} derives the gap and coverage results.
+Section~\ref{sec:extreme} proves the sharp fourth-root law.
+
+\section{An explicit set and its double}\label{sec:direct}
+The following observation guarantees uniqueness in all our constructions. Write $\nuTwo(z)$ for the largest $v\ge0$ such that $2^v$ divides
+a nonzero integer $z$.
+
+\begin{lemma}[The lowest differing bit]\label{lem:valuation}
+Suppose $S_1,\ldots,S_r$ are disjoint sets of binary positions and
+$\nuTwo(a-a')\in S_i$ whenever $a,a'$ are distinct elements of $A_i$.
+For every choice of odd integer coefficients $q_i$, the map
+$(a_i)\mapsto\sum_i q_i a_i$ is injective. The valuation hypothesis
+holds in particular if $A_i$ consists of nonnegative integers whose
+digits outside $S_i$ are determined by strictly lower digits in $S_i$.
+\end{lemma}
+\begin{proof}
+In a nonzero difference of two tuples, the least valuation among the
+differing coordinates occurs only once, since the $S_i$ are disjoint.
+Multiplication by an odd $q_i$ preserves it. Divide the difference of
+the two linear forms by the associated power of two: the resulting
+integer is odd and cannot vanish.
+For the last assertion, the valuation of a difference equals the first
+position at which the two binary expansions disagree, read from the
+right. If that position were outside $S_i$, the lower digits in $S_i$
+would agree and hence so would the digit in question.
+\end{proof}
+
+The even-position example fixes every other bit to zero. The lemma
+explains why this is unnecessary: for uniqueness it suffices to protect
+the \emph{first differing digit}. This leaves room to put clusters
+of elements at prescribed heights. Let
+\[
+ C=\left\{\sum_{t\ge0}\epsilon_t4^t:
+       \epsilon_t\in\{0,1\},\quad\epsilon_t=0\text{ eventually}\right\}.
+\]
+A nonzero difference of two elements of $C$ has even valuation because
+its first unequal base-four digit contributes an odd multiple of a power of four. Multiplication by an odd
+number preserves this property. To combine several odd dilates without
+losing it, give each dilate a different lowest occupied base-four
+position:
+\begin{equation}\label{eq:explicit}
+               A=\bigcup_{j\ge0}4^j\bigl(1+4(2j+1)C\bigr).
+\end{equation}
+
+Within a single piece of \eqref{eq:explicit}, the difference of two
+elements is $4^{j+1}(2j+1)(u-v)$ with $u,v\in C$. If the pieces have
+indices $j<j'$, their difference divided by $4^j$ is odd. Thus every
+nonzero difference of $A$ has even valuation, and those of $2A$ have
+odd valuation. Lemma~\ref{lem:valuation} gives uniqueness. The
+distribution question is where the clusters in this union fall.
+
+\begin{lemma}[Placing a cluster]\label{lem:cluster}
+Fix $0<c\le1$ and set $J=\lceil24/c\rceil$. For every sufficiently
+large real $x$, there exist $0\le j\le J$ and a power $H$ of four
+with $H>cx/(32\cdot4^{J+1})$ such that
+\[
+ \{4^j(1+4(2j+1)(H+u)):u\in C,\ 0\le u\le cH/8\}
+       \ \subseteq\ A\cap(x,(1+c)x].
+\]
+\end{lemma}
+\begin{proof}
+Choose $q$ with $cx/32<4^q\le cx/8$. The odd multiples of $4^q$
+are spaced by $2\cdot4^q\le cx/4$, so one satisfies
+\[
+                  x+cx/4<t4^q\le x+cx/2,\qquad t=2j+1.
+\]
+Since $t<48/c$, we have $j\le J$. For sufficiently large $x$,
+$q\ge J+1$ and $4^J\le cx/4$. Put $H=4^{q-j-1}$; the lower bound
+for $4^q$ gives the asserted bound for $H$. If $u$ is as in the
+statement, then $u<H$, so $H+u\in C$ without a carry. Its image is
+\[
+                  t4^q+4^j+4^{j+1}tu.
+\]
+It lies above $x$. The last two terms are at most $cx/4$ and
+$(c/8)t4^q\le 3cx/16$, respectively. Together with the upper
+bound for $t4^q$, this places the image below $(1+c)x$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:local}]
+There are $2^\ell$ elements of $C$ below $4^\ell$. Consequently
+$C(y)\ge\sqrt y/2$ for $y\ge1$. The cluster of
+Lemma~\ref{lem:cluster} therefore contributes at least
+$c\sqrt x/(32\cdot2^{J+1})$ distinct elements for all sufficiently
+large $x$. Apply the same lemma at $x/2$ to obtain the claim
+for $2A$, with an additional factor $1/\sqrt2$. For $c>1$ use the
+subinterval $(x,2x]$. Taking $c=1$ at $x/2$ gives $A(x),B(x)\gg\sqrt x$.
+Distinct pairs below $x$ have distinct integer sums in $[0,2x]$;
+hence $A(x)B(x)\le2x+1$. Dividing by the lower bound for the other
+factor gives both upper bounds.
+\end{proof}
+
+The constant obtained here deteriorates exponentially as $c\downarrow0$;
+the argument does not give a uniform lower bound in $c$. Thus the
+example does not conflict with (25) of \cite{EF}.
+
+\section{A criterion for prescribed local counts}\label{sec:budget}
+A relative interval can contain many integers from one set only by
+using differences that are not available to the other sets. Which
+intervals compete for the same differences? The relevant parameter is
+their \emph{absolute length}, not their distance from the origin.
+
+Fix $r\ge2$ and $\alpha_1,\ldots,\alpha_r>0$ with
+$\sum_i\alpha_i=1$. We call a family \emph{regular with exponents
+$(\alpha_i)$} if, for every $i$,
+\begin{equation}\label{eq:reg}
+             \#(A_i\cap[x,2x))\asymp x^{\alpha_i}
+             \qquad (x\to\infty).
+\end{equation}
+The constants may depend on the family. For positive integers $n$ and
+$1\le k\le n$, split the shell $[2^{n-1},2^n)$ into the cells
+\[
+ J_{n,k,j}=[j2^{n-k},(j+1)2^{n-k}),\qquad 2^{k-1}\le j<2^k.
+\]
+Thus fixing the highest $k$ bits, the first of which is one, selects one
+cell. Write $M_i(n,k)=\min_j\#(A_i\cap J_{n,k,j})$. Its average-count
+scale from \eqref{eq:reg} is $2^{\alpha_i n-k}$, up to a constant.
+An \emph{admissible normalized demand array} is a choice of finite
+real numbers $u_i(n,k)\ge0$ for
+$1\le k\le\lfloor\alpha_i n\rfloor$, nonincreasing in $k$ for each
+$i,n$. Extend the array by zero at greater depths.
+Call it \emph{attainable} if a regular family of sets of positive
+integers with unique sums and a single constant $\kappa>0$ realize
+\begin{equation}\label{eq:demand}
+ M_i(n,k)\ \ge\ \left\lfloor \kappa\,2^{\alpha_i n-k}u_i(n,k)\right\rfloor
+ \qquad(1\le i\le r,\ 1\le k\le\lfloor\alpha_i n\rfloor).
+\end{equation}
+For fixed $h$, the cells with $k=n-h$ all have length $2^h$.
+The \emph{diagonal budget condition} is
+\begin{equation}\label{eq:budget}
+        B_i:=\sup_{h\in\Z_{\ge0}}\sum_{n>h}u_i(n,n-h)<\infty
+        \qquad(1\le i\le r).
+\end{equation}
+
+\begin{theorem}[Dyadic demand criterion]\label{thm:budget}
+An admissible normalized demand array is attainable if and only if
+its diagonal budgets are bounded.
+\end{theorem}
+Thus \eqref{eq:budget} is necessary for every realizing family, and
+when it holds a single family realizes \eqref{eq:demand} simultaneously
+at every height and depth.
+
+\subsection{Necessity: counting differences in a fixed interval}
+\begin{lemma}\label{lem:short}
+If the family is regular with unique sums, then for each $i$ there are
+$n_0$ and $K<\infty$ such that for every integer $h\ge0$,
+\begin{equation}\label{eq:short}
+  \sum_{\substack{n>h\\n\ge n_0}}
+     2^{(1-\alpha_i)n-h}M_i(n,n-h)\le K .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The signed sum $a_i-\sum_{j\ne i}a_j$ determines the entire tuple:
+an equality of such differences becomes an equality of ordinary sums
+when one interchanges the other $r-1$ entries between the two tuples.
+For each $n\ge n_0$ select the other coordinates independently in
+$[2^{n-1}/(r-1),2^n/(r-1))$. Their sum $b$ belongs to
+$[2^{n-1},2^n)$, and regularity gives at least a constant times
+$2^{(1-\alpha_i)n}$ choices, uniformly in $n$. Pair each with all
+$a_i$ lying in the same length-$2^h$ cell as $b$. The resulting
+differences are distinct: the signed sum is injective, and the shell
+of $b$ distinguishes tuples counted at different $n$. They are all
+integers in $(-2^h,2^h)$, so there are fewer than $2^{h+1}$ of them.
+Divide by $2^h$.
+\end{proof}
+Now write $\alpha=\alpha_i$. The restriction $k=n-h\le\alpha n$
+gives $h<n\le h/(1-\alpha)$. On this range, insert
+\eqref{eq:demand} in \eqref{eq:short}. After weighting, the rounding
+error is bounded by $2^{(1-\alpha)n-h}$ per term. The sum of these
+errors is at most $(1-2^{-(1-\alpha)})^{-1}$: the final exponent is
+nonpositive, and the preceding exponents form an arithmetic progression.
+Past this range the demand is zero. The finitely many entries with
+$n<n_0$ contribute a bounded amount independently of $h$. Altogether,
+\[
+ \kappa\sum_{n>h}u_i(n,n-h)
+       \le K+O(1)\qquad\text{uniformly in }h.
+\]
+This is the required diagonal budget.
+
+\section{Constructing sets from the demands}\label{sec:construction}
+Suppose \eqref{eq:budget} holds. The construction gives each set its
+own free digits, which carry the input and guarantee uniqueness. A
+request prescribes a block of high digits. A label and a switch activate
+it; lower free digits then supply any bits the block lacks. We first
+bound the total request weight through any position, then apply
+Lemma~\ref{lem:allocation} to choose labels that prevent conflicting
+requests from firing together.
+
+Partition the binary positions
+$0,1,\dots$ into infinite sets $S_i$ with
+\begin{equation}\label{eq:shares}
+          s_i(n):=|S_i\cap[0,n)|=\alpha_i n+O(1).
+\end{equation}
+For example, assign a position $v$ to the first set when
+$\lfloor\alpha_1(v+1)\rfloor>\lfloor\alpha_1 v\rfloor$.
+On the remaining positions, in increasing order, use the fraction
+$\alpha_2/(1-\alpha_1)$, and continue. The last set receives the
+remainder. Each count is the floor of its fraction of the remaining
+count, which proves \eqref{eq:shares} by induction.
+
+A member of $A_i$ will carry arbitrary, finitely supported input digits
+on its \emph{free} positions $S_i$. Each other digit will be a function
+only of strictly lower free digits. By Lemma~\ref{lem:valuation}, every such choice yielding finite
+outputs guarantees injectivity, even with odd coefficients. The task
+is to use the nonfree digits to meet the local counts.
+
+\subsection{Requests and their cost}
+Fix $i$ and suppress its subscript. Choose $R\ge0$ with
+$|s(n)-\alpha n|\le R$. Choose an integer $G$ with $\alpha G>2R$;
+every $G$ consecutive positions then contain a free position.
+Increase $u(n,k)$ by one for $k=1,2$ within the prescribed domain.
+The augmented array is still nonincreasing and its diagonal bound
+$B$ increases by at most two. This addition will give regularity even
+when all the original demands are zero.
+
+With a constant $\kappa>0$ to be chosen, put
+\[
+  m_{n,k}=\lfloor \kappa\,2^{\alpha n-k}u(n,k)\rfloor,\qquad
+  b_{n,k}=m_{n,k}-2m_{n,k+1}.
+\]
+Use zero entries beyond the prescribed depths. Monotonicity and rounding
+give $b_{n,k}\ge0$: for $z=\kappa 2^{\alpha n-k}u(n,k)$,
+$2m_{n,k+1}\le2\lfloor z/2\rfloor\le\lfloor z\rfloor$.
+Make $b_{n,k}$ separate \emph{requests} at $(n,k)$.
+One request must realize one point for \emph{every} word of length $k$
+in the top positions below $n$, not only words starting in one.
+If requests at a common height give distinct outputs, each depth-$k$
+cell will receive at least
+$\sum_{l\ge k}2^{l-k}b_{n,l}=m_{n,k}$ points. The factor $2^{l-k}$
+counts extensions of its fixed word; the equality telescopes.
+
+A request uses one switch digit, $k$ free digits to supply its top
+word, and the first
+\[
+                         d=s(n)-k-1
+\]
+free digits for an identifying word. Choose $\kappa$ such that $\kappa 2^R B<1$.
+Since $u(n,k)\le B$ and $\alpha n\le s(n)+R$, the quantity before
+rounding is at most $\kappa 2^R B\,2^{s(n)-k}<1$ if $s(n)\le k$.
+Thus a nonzero request has $s(n)\ge k+1$. In particular $d\ge0$, and at least
+one free digit lies below $n-k$. Let $p$ be the highest such position.
+The request reserves $[p,n)$ with switch $p$ and has weight $2^{-d}=2^{k+1-s(n)}$, the fraction of free
+input strings beginning with its length-$d$ label.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\textbf{Symbol} & \textbf{Role in one coordinate}\\
+$R,G$ & Discrepancy in the free count; bound on free-digit gaps.\\
+$m_{n,k},b_{n,k}$ & Target count; number of requests created at $(n,k)$.\\
+$d,p$ & Label length; switch position.\\
+$2^{-d}$ & Weight of one request when assigning its label.
+\end{tabular}
+\end{center}
+
+Fix a position $h$. When $h<n$, a top block $[n-k,n)$ meets $h$
+exactly when $k\ge n-h$, or when its cell length $2^{n-k}$ is at most
+$2^h$. Thus at each height the telescoping load ends at depth $n-h$.
+The same diagonal, of cell length $2^h$, appears in the difference
+budget of Lemma~\ref{lem:short}. The weight of the top blocks
+through $h$ is
+\begin{align}
+ \sum_{n>h}2^{1-s(n)}\sum_{k\ge n-h}2^k b_{n,k}
+  &=\sum_{n>h}2^{1-s(n)+n-h}m_{n,n-h}
+    \notag\\
+  &\le 2^{1+R}\kappa\sum_{n>h}u(n,n-h)\le 2^{1+R}\kappa B.\label{eq:load}
+\end{align}
+Extending the top range to its switch adds at most $G$ positions:
+this follows from the bounded free gap if $n-k\ge G$, and directly
+from $p\ge0$ otherwise. Every extended interval containing $h$ thus
+has an original position in $[h,h+G]$. Given any $0<\eta_0<1/2$, choose
+$\kappa$ smaller if necessary so that $(G+1)2^{1+R}\kappa B\le\eta_0$.
+The total weight of reserved intervals at any one position is then at
+most $\eta_0$.
+
+\subsection{Why checking two endpoints is enough}
+We must label the requests so that overlapping reservations cannot both
+be used. Two binary words are \emph{incompatible} if neither is a
+prefix of the other. The following elementary interval version of
+prefix allocation separates the argument about words from the arithmetic
+that produced the intervals.
+
+\begin{lemma}[Two-endpoint prefix allocation]\label{lem:allocation}
+Let $(I_a,d_a)$ be a well-ordered family of nonempty integer intervals
+$I_a=[p_a,n_a)$ and nonnegative integer lengths $d_a$ that are
+nondecreasing in this order. Suppose that every earlier interval
+meeting $I_a$ contains $p_a$ or $n_a-1$, and that at every position
+the sum of $2^{-d_b}$ over the intervals $I_b$ containing that position
+is at most $\eta_0<1/2$. There are binary words $w_a$ of lengths $d_a$
+such that words assigned to intersecting intervals are incompatible.
+\end{lemma}
+\begin{proof}
+Assign words in the given order. An earlier word of length $d_b\le d_a$
+rules out precisely the fraction $2^{-d_b}$ of all length-$d_a$ words
+that extend it. To avoid every earlier neighbor of $I_a$, it suffices
+to avoid the words at its two endpoints. Their excluded fractions sum
+to at most $2\eta_0<1$, even if a neighbor has been counted twice. At
+least one word is available. Choosing the first available word in
+lexicographic order at each stage gives the assertion by well-founded
+recursion.
+\end{proof}
+
+Order the requests first by $d$, then by $n$, and break the finitely
+many remaining ties arbitrarily. This is a well-order even if one
+length occurs at infinitely many heights. Take a new $[p,n)$ and an
+earlier $[p',n')$ meeting it. If $n'\ge n$, the earlier interval
+contains $n-1$. Otherwise $d'\le d$, and
+\[
+ n'-k'=n'-s(n')+d'+1\le n-s(n)+d+1=n-k,
+\]
+since $n-s(n)$ counts nonfree positions. Therefore $p'\le p$ and the
+earlier interval contains $p$. The load bound from \eqref{eq:load} and
+its extension to the switches verify the other hypothesis of
+Lemma~\ref{lem:allocation}, which now assigns a compatible system of labels.
+
+\subsection{Realizing the requested words}
+Read the free input from the least significant position upward. A
+request is active if its identifying word matches the first $d$ free
+bits and its switch bit is one. Every label is read from the same
+lowest free positions, so incompatible labels cannot both match a
+single input. The allocation lemma therefore makes active
+reservations pairwise disjoint. Suppose there are $t$ nonfree positions in the top block
+$[n-k,n)$. There are exactly
+\[
+                   s(n-k)=s(n)-(k-t)=d+1+t
+\]
+free bits below the block: first the $d$ identifying bits, then $t$
+available bits, then the switch. Copy these $t$ available bits, in
+order, to the $t$ nonfree positions of the block. Every nonfree
+position not assigned by an active request is zero. The rule for a
+nonfree position uses only lower free digits, including the switches;
+overlapping instructions cannot be active simultaneously.
+Figure~\ref{fig:copy} illustrates a request with two copied bits.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.77cm,y=.77cm,every node/.style={font=\small}]
+\foreach \x in {0,...,11} {
+ \draw[gray!70] (\x,0) rectangle +(1,.65);
+ \node[font=\scriptsize,anchor=north] at (\x+.5,-.08) {\x};}
+\foreach \x/\lab in {0/w,2/\xi,4/\zeta,6/1,8/a,9/\xi,10/b,11/\zeta}
+ \node at (\x+.5,.33) {$\lab$};
+\draw[thick] (8,-.03) rectangle (12,.68);
+\draw[->] (2.5,.7) to[out=55,in=125] (9.5,.7);
+\draw[->,dashed] (4.5,.7) to[out=56,in=125] (11.5,.7);
+\node[anchor=north,align=center,font=\footnotesize] at (.5,-.48) {label};
+\node[anchor=north,align=center,font=\footnotesize] at (6.5,-.48) {switch};
+\node[anchor=north,font=\footnotesize] at (10,-.48) {prescribed block};
+\end{tikzpicture}
+\caption{One request with $n=12$, $k=4$, and the even positions free.
+The label $w$ and the switch select the request. The four top bits,
+read in increasing order, can be any $(a,\xi,b,\zeta)$: the free inputs
+at positions 2 and 4 supply the two nonfree entries. Blank cells
+are not specified by this request.}\label{fig:copy}
+\end{figure}
+
+An input of finite support gives an integer, since each active request
+requires a distinct switch with value one. Take $A_i$ to consist of all
+positive outputs. To realize a chosen top word, match its request's
+label, turn on the switch, and set its $t$ copied bits and the $k-t$
+free bits in the top block as prescribed; set all other free bits to
+zero. No active reservation writes at or above $n$: one meeting that
+range either overlaps the chosen request or has a switch at least $n$.
+The output is therefore less than $2^n$, and is positive because its
+switch is on. Requests ending at the same $n$ have incompatible labels
+since their intervals contain $n-1$. Their outputs differ on the free
+bits. The telescoping count now proves \eqref{eq:demand}.
+
+Finally, at most $2^{s(n)}$ outputs are less than $2^n$, because all
+free bits from $n$ on must be zero. For $2^{n-1}\le x<2^n$, the interval
+$[x,2x)$ contains either $[3\cdot2^{n-2},2^n)$ or
+$[2^n,3\cdot2^{n-1})$, according as $x\le3\cdot2^{n-2}$ or not.
+The augmented depth-two demands give $\gg x^\alpha$ points in the
+contained cell for all large $n$. This and the preceding upper bound
+prove \eqref{eq:reg}. Since there are only finitely many coordinates,
+$\kappa$ can be chosen small enough for all of them. This completes the
+proof of Theorem~\ref{thm:budget}.
+
+
+\section{Relative intervals, largest gaps, and coverage}\label{sec:consequences}
+Two choices of the demands illustrate what the criterion measures.
+If a depth is kept fixed while the height increases, the same demands
+are repeated at many different absolute lengths. If the depth may grow
+with the height, it is possible instead to put one point in every
+sufficiently short cell. The cost in the latter case is a logarithm,
+and it is unavoidable.
+
+\begin{corollary}\label{cor:sum}
+Let $f(1)\ge f(2)\ge\cdots>0$. The choice $u_i(n,k)=f(k)$ on the
+prescribed domains is attainable if and only if $\sum_{k\ge1}f(k)<\infty$.
+In that case the family can be chosen so that for each $c>0$, each $i$,
+and all sufficiently large real $x$,
+\[
+                      \#(A_i\cap(x,(1+c)x])\gg_{c,f} x^{\alpha_i}.
+\]
+Here and below constants may also depend on the fixed exponents and $r$.
+\end{corollary}
+\begin{proof}
+Substitute $n=h+k$ in \eqref{eq:budget}. The resulting sum is precisely
+$\sum_{1\le k\le\alpha_i h/(1-\alpha_i)} f(k)$, and its upper index
+tends to infinity with $h$. For the interval assertion assume $0<c\le1/2$.
+There is at most one power of two in the interior of $(x,(1+c)x]$, so some
+part lying in a single shell has length at least $cx/2$. The upper
+endpoint of that shell is at most $3x$. Fix $k$ with $2^k>12/c$.
+Every depth-$k$ cell in the shell has length less than $cx/4$, so the
+chosen part contains one whole cell, even if its left endpoint is
+excluded. Its shell index $n$ tends to infinity with $x$, and eventually
+$k\le\alpha_i n$. Now apply \eqref{eq:demand}; the positive quantity
+before taking the floor is a constant times $x^{\alpha_i}$ or larger.
+For $c>1/2$ use the interval for $c=1/2$.
+\end{proof}
+
+\begin{corollary}\label{cor:gaps}
+A regular family with unique sums can simultaneously satisfy, for
+the increasing enumeration $a_{i,1}<a_{i,2}<\cdots$ of each set,
+\begin{equation}\label{eq:gap}
+     a_{i,j+1}-a_{i,j}=O\big(a_{i,j}^{1-\alpha_i}\log a_{i,j}\big).
+\end{equation}
+Conversely, for any regular family with unique sums, and for every
+$i$, the left side is not $o(a_{i,j}^{1-\alpha_i}\log a_{i,j})$.
+\end{corollary}
+\begin{proof}
+Take $u_i(n,k)=1/n$. At length $2^h$ the corresponding sum is
+\[
+                 \sum_{h<n\le h/(1-\alpha_i)}\frac1n=O_{\alpha_i}(1)
+                 \qquad(h\ge1).
+\]
+Write $\alpha=\alpha_i$. Choose an integer $L$ for which $c2^L\ge1$
+in \eqref{eq:demand}. At depth $k=\lfloor\alpha n-\log_2 n\rfloor-L$,
+every cell in every sufficiently large shell contains a point. Its
+length is at most $2^{L+1}n2^{(1-\alpha)n}$. A gap inside one shell
+spans at most two cell lengths. A gap across shells spans at most the
+last cell of one and the first cell of the next: a whole intermediate
+shell cannot be empty. This gives \eqref{eq:gap}.
+
+For the converse suppose the little-$o$ estimate held for one $i$.
+For every $\varepsilon>0$, all gaps meeting a sufficiently high
+$n$th shell then have length at most
+$g_n=\varepsilon n2^{(1-\alpha)n}$. Indeed the left endpoint is below
+$2^n$, the function $x^{1-\alpha}\log x$ is eventually increasing,
+and each of the finitely many early gaps eventually misses the shell.
+Each cell of length $2^h$ in the shell contains at least $2^h/g_n-1$
+points: the points split the cell into subintervals of length at most
+$g_n$. Insert this estimate in Lemma~\ref{lem:short}, keeping
+$h<n\le h/(1-\alpha)$. It gives
+\[
+ K\ \ge\ \frac{1}{\varepsilon}
+          \sum_{h<n\le h/(1-\alpha)}\frac1n
+       -\sum_{h<n\le h/(1-\alpha)}2^{(1-\alpha)n-h}.
+\]
+The second sum is bounded independently of $h$ and $\varepsilon$.
+The first harmonic sum, without its prefactor, tends to
+$\log(1/(1-\alpha))>0$. Taking $h\to\infty$ and then
+$\varepsilon\downarrow0$ is impossible.
+\end{proof}
+
+For $T\subseteq\Z_{\ge0}$ write
+$\lowdens(T)=\liminf_{X\to\infty}|T\cap[0,X)|/X$.
+
+\begin{corollary}\label{cor:coverage}
+Under \eqref{eq:budget}, for every $\varepsilon>0$ there is a family
+as in Theorem~\ref{thm:budget} for which
+\[
+                 \lowdens(A_1+\cdots+A_r)\ge1-\varepsilon .
+\]
+For the same family every map $(a_1,\ldots,a_r)\mapsto\sum_i q_i a_i$
+with odd integer coefficients $q_i$ is injective. The demand constant
+$\kappa$ may depend on $\varepsilon$.
+\end{corollary}
+\begin{proof}
+The odd-coefficient assertion follows directly from
+Lemma~\ref{lem:valuation} for the free sets used in the construction.
+For coverage choose the load bound $\eta_0$ there as small as desired.
+Given $2^{N-1}<X\le2^N$, split the $N$ bits of each input
+$v\in[0,2^N)\cap\Z$ among the free sets $S_i$. Before any nonfree
+digits are filled, these $r$ inputs sum to $v$. Discard inputs for which
+some coordinate has no free one: their proportion is at most
+$\sum_i2^{-s_i(N)}=o(1)$.
+
+Fix $L$ and take $N\ge L$. Discard also any input whose activated
+reservations meet the top $L$ positions $[N-L,N)$. A switch at or
+above $N$ cannot be active. For each reservation with switch $p<N$,
+all $d$ label digits are below $p$, so exactly a $2^{-d}$ fraction of
+the $2^N$ inputs match its label. By the load bound and a union bound
+over $r$ coordinates and $L$ positions, this second discard costs at
+most a fraction $rL\eta_0$. No remaining active reservation can write
+beyond the top of the input: it would have to start below $N$ and
+contain $N-1$. Thus each coordinate gains less than $2^{N-L}$ from
+the inserted digits. Inputs $v<X-r2^{N-L}$ that survive consequently give
+distinct sums below $X$; the free digits recover the input tuple, and
+the sum map is injective. As $2^N/X<2$, the upper limiting missing
+proportion is at most $2r(2^{-L}+L\eta_0)$. First take $L$ large, then
+$\eta_0$ small.
+\end{proof}
+
+\begin{corollary}\label{cor:double}
+For every $\varepsilon>0$ a single set $A$ and its double $2A$ can
+simultaneously have unique sums, satisfy the interval bounds of
+Theorem~\ref{thm:local}, satisfy \eqref{eq:gap} with exponent $1/2$,
+and have $\lowdens(A+2A)\ge1-\varepsilon$.
+\end{corollary}
+\begin{proof}
+Use the even free positions for $A$ and take $u(n,k)=k^{-2}+n^{-1}$.
+The two summands pass the diagonal test by the proofs of
+Corollaries~\ref{cor:sum} and \ref{cor:gaps}. Use the same output
+rule shifted left one bit for the odd free positions, fixing position
+zero to zero. This gives exactly $2A$, not a separately chosen second
+set. Its intervals, labels, and switches are translates of those for
+$A$, so the load estimate is unchanged. The coverage proof applies to
+these two complementary sets of free positions. The local counts and
+gaps transfer to $2A$ by dilation.
+\end{proof}
+
+\section{The sharp exponent for the product of the counts}\label{sec:extreme}
+Let $A,B\subseteq\Z_{\ge0}$ be infinite with unique sums. To compare
+with Erd\H os--Freud and Fang--S\'andor we use their notation
+\[
+ \SP=\limsup_{N\to\infty}\frac{A(N)B(N)}N,\qquad
+ \IN=\liminf_{N\to\infty}\frac{\min\{A(N),B(N)\}}{\sqrt N};
+\]
+it makes no difference whether $N$ ranges over the integers or the
+positive reals. Distinct sums give $A(N)B(N)\le 2N+1$, so $\SP\le2$.
+If $\SP$ is close to two, for some large $N$ the pairs in $[0,N]^2$
+must represent nearly every integer in $[0,2N]$. What does this force
+at smaller heights? Erd\H os and Freud's examples
+\cite[proof of Theorem~3, part~3.3, p.~105]{EF} have $\SP=2(k+1)/(k+2)$ and
+$\IN=1/\sqrt{k}$ for $k\ge2$. This suggests a square-root law.
+Fang and S\'andor \cite[Corollary~1.4 and Problem~1.5]{FS} proved
+$\IN\le2\sqrt[3]{3}(2-\SP)^{1/6}$ and asked whether exponent
+$1/2$ is possible. The answer lies between these exponents.
+
+\begin{theorem}[Sharp fourth-root law]\label{thm:fourth}
+For every pair of infinite sets of nonnegative integers with unique sums,
+\[
+                         \IN\le 5(2-\SP)^{1/4}.
+\]
+The exponent is optimal: for every $\beta>1/4$ there is no absolute
+constant $C$ for which $\IN\le C(2-\SP)^\beta$ holds for all such pairs.
+\end{theorem}
+
+If either set is finite then $\IN=0$, so the inequality also holds
+in that case. Unlike the criterion in Theorem~\ref{thm:budget}, it
+requires no density hypothesis on either summand.
+
+\subsection{Pairs crossing a threshold}
+Fix an integer $N$ and put $P(t)=A(t)B(t)$ and
+$D=2N+1-P(N)$. Thus $D$ counts missing integers in $[0,2N]$ when
+both summands are at most $N$.
+
+\begin{lemma}[Corner and crossing bounds]\label{lem:corners}
+For every integer $0\le t<N/2$,
+\begin{equation}\label{eq:corner}
+                            t+1-D\le P(t)\le t+D.
+\end{equation}
+With $s=\lfloor N/4\rfloor$, every integer $0<y<s$ satisfies
+\begin{equation}\label{eq:cross}
+       y\big(A(s)-A(y)\big)\big(B(s)-B(y)\big)\le4sD.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The two ends $[0,t]$ and $[2N-t,2N]$ each contain at least $t+1-D$
+represented integers. The first group comes from the lower corner
+$[0,t]^2$; the second comes from the opposite corner $[N-t,N]^2$.
+The corners do not intersect, but their \emph{differences} $a-b$ all
+belong to $[-t,t]$. Differences, like sums, are injective on $A\times B$.
+So all $P(t)$ pairs in the lower square and at least $t+1-D$ in the
+upper square compete for only $2t+1$ differences. The upper bound
+in \eqref{eq:corner} follows, and the lower-left corner alone gives the
+lower bound.
+Figure~\ref{fig:corners} shows the two competing sets of pairs.
+Comparing the upper bound with the number of sums represented in $[0,t]$,
+at most $2D$ pairs satisfy $\max(a,b)\le t<a+b$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.97cm,y=.91cm,every node/.style={font=\small}]
+\draw[->] (-.12,0) -- (4.38,0) node[right] {$a$};
+\draw[->] (0,-.12) -- (0,4.32) node[above] {$b$};
+\draw[gray!65] (0,0) rectangle (4,4);
+\fill[black!20] (0,0) -- (1.1,0) -- (0,1.1) -- cycle;
+\fill[black!20] (4,4) -- (4,2.9) -- (2.9,4) -- cycle;
+\draw[thick] (0,0) rectangle (1.1,1.1);
+\draw[thick] (2.9,2.9) rectangle (4,4);
+\draw (0,1.1) -- (1.1,0) (2.9,4) -- (4,2.9);
+\draw[dashed] (0,.45) -- (3.55,4);
+\node[font=\footnotesize] at (2.65,1.35) {$a-b=\text{constant}$};
+\draw[->,gray!80] (2.42,1.53) -- (1.58,2.03);
+\node[below] at (0,0) {$0$}; \node[below] at (1.1,0) {$t$};
+\node[below] at (2.9,0) {$N-t$}; \node[below] at (4,0) {$N$};
+\node[left] at (0,1.1) {$t$}; \node[left] at (0,2.9) {$N-t$};
+\node[left] at (0,4) {$N$};
+\end{tikzpicture}
+\caption{Shaded triangles account for the extreme low and high sums.
+Both corner squares use the same difference interval $[-t,t]$.
+A diagonal of fixed difference can contain at most one pair, even
+when it meets both squares.}\label{fig:corners}
+\end{figure}
+
+Why sum over thresholds? A pair appears for exactly $\min(a,b)$
+consecutive values of $t$: from $\max(a,b)$ through $a+b-1$. Taking
+$s=\lfloor N/4\rfloor$, summing the last bound over $0\le t<2s$
+therefore gives
+\[
+       \sum_{\substack{a\in A,\ b\in B\\a,b\le s}}\min(a,b)\le4sD.
+\]
+Each pair with both coordinates in $(y,s]$ contributes at least $y$.
+This proves \eqref{eq:cross}.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:fourth}]
+Put $\delta=2-\SP$. Choose integers $N\to\infty$ for which
+$P(N)/N\to\SP$. Along this sequence $D/N\to\delta$.
+Counting sums gives $\IN\le\sqrt2$. If $\delta\ge1/128$, then
+$5\delta^{1/4}\ge5\cdot128^{-1/4}>\sqrt2$, so this already suffices.
+Otherwise apply Lemma~\ref{lem:corners} and set
+$d=D+\lceil\sqrt N\rceil$ and $y=32d$. Eventually
+$0<y<s$: the strict inequality uses $32\delta<1/4$. Also $y\to\infty$
+even when $\delta=0$. By \eqref{eq:cross}, the product of the two
+increments is at most $s/8$. But $P(s)\ge s+1-D>31s/32$ eventually,
+by \eqref{eq:corner} and $D/s\to4\delta<1/32$.
+If both $A(y)<A(s)/2$ and $B(y)<B(s)/2$, the increments have product
+greater than $P(s)/4>s/8$. Thus one of the two counts is already at
+least half its later value. If $A(y)\ge A(s)/2$, then
+$A(s)B(y)\le2P(y)\le2(y+D)\le66d$; otherwise the same holds after
+interchanging $A$ and $B$. In either case, writing
+$F(t)=\min\{A(t),B(t)\}$ gives $F(s)F(y)\le66d$. Both $s$ and $y$
+go to infinity, so
+\[
+ \IN^2\le\liminf_{N}\frac{F(s)F(y)}{\sqrt{sy}}
+       \le 66\sqrt{\delta/8}\le25\sqrt\delta .
+\]
+Here $s/N\to1/4$ and $y=32d$; the calculation also yields zero when
+$\delta=0$. Taking square roots proves the claim.
+\end{proof}
+
+\subsection{Alternating digit blocks}
+The upper bound needs counts on two different scales, $s$ and $y$.
+To see why it cannot have a larger exponent, make the digit counts
+oscillate between two imbalances, while keeping every digit available
+in exactly one summand.
+
+\begin{proof}[Proof of optimality in Theorem~\ref{thm:fourth}]
+For an integer $m\ge1$ assign the lowest $m$ positions to $A$. Then
+assign blocks of $2m$ positions alternately to $B$, $A$, $B$, and so on.
+Each set consists of all nonnegative integers supported on its
+positions and zero outside them. Their sums are unique by
+Lemma~\ref{lem:valuation}. Among the first $n$ positions the two
+numbers of assigned positions differ by at most $m$: after the initial
+block the difference oscillates between $m$ and $-m$. For
+$2^n\le x<2^{n+1}$, each counting function is at least $2^{(n-m)/2}$.
+Thus
+\begin{equation}\label{eq:blockmin}
+                               \IN\ge 2^{-(m+1)/2}.
+\end{equation}
+Stop just after a $B$-block, at $n=(4j+3)m$, $j\ge0$. All available
+$A$-bits below $n$ lie in $[0,n-2m)$, and the next bit, at $n$, is
+again an $A$-bit. Take $N=2^n+2^{n-2m}$. Every choice of low $B$-bits
+fits below $N$; every choice of low $A$-bits fits both with and without
+the extra bit at $n$. Hence $P(N)\ge 2\cdot2^n$. Letting $j\to\infty$
+with $m$ fixed gives
+\[
+                    \SP\ge\frac{2}{1+2^{-2m}},\qquad
+                    2-\SP\le 2^{1-2m}.
+\]
+An estimate with exponent $\beta>1/4$ and constant $C$ would now force
+$2^{-(m+1)/2}\le C2^{\beta(1-2m)}$ for every $m$, contradicting
+$2\beta>1/2$.
+\end{proof}
+
+The optimal exponent does not determine the best constant. The local
+criterion also leaves a different endpoint question: when can prescribed
+demands coexist with a sumset of lower density exactly one, rather than
+arbitrarily close to one in a family depending on the error tolerance?
+
+\begin{thebibliography}{9}
+\bibitem{deBruijn} N.~G.~de Bruijn, On number systems,
+\emph{Nieuw Arch. Wisk.} (3) \textbf{4} (1956), 15--17.
+\bibitem{EF} P.~Erd\H os and R.~Freud, On disjoint sets of differences,
+\emph{J. Number Theory} \textbf{18} (1984), 99--109.
+\href{https://doi.org/10.1016/0022-314X(84)90046-5}{doi:10.1016/0022-314X(84)90046-5}.
+\bibitem{EFH} P.~Erd\H os, R.~Freud and N.~Hegyv\'ari,
+Some results in combinatorial number theory, in \emph{Topics in Classical
+Number Theory} (Budapest, 1981), Colloq. Math. Soc. J\'anos Bolyai,
+vol.~34, North-Holland, Amsterdam, 1984, 389--396.
+\bibitem{EG} P.~Erd\H os and R.~L.~Graham, \emph{Old and New Problems and
+Results in Combinatorial Number Theory}, Monographies de L'Enseignement
+Math\'ematique, vol.~28, Geneva, 1980.
+\bibitem{FS} J.-H.~Fang and C.~S\'andor, On disjoint sets,
+\href{https://arxiv.org/abs/2208.11357v1}{arXiv:2208.11357v1} (2022).
+\bibitem{FSSum} J.-H.~Fang and C.~S\'andor, On sets with sum and difference
+structure, \emph{Int. J. Number Theory} \textbf{21} (2025), 2185--2193.
+\href{https://doi.org/10.1142/S1793042125501064}{doi:10.1142/S1793042125501064}.
+\bibitem{Nathanson} M.~B.~Nathanson, Additive systems and a theorem of
+de Bruijn, \emph{Amer. Math. Monthly} \textbf{121} (2014), 5--17.
+\href{https://arxiv.org/abs/1301.6208}{arXiv:1301.6208}.
+\end{thebibliography}
+\end{document}

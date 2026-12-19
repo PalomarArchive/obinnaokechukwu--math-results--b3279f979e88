@@ -1,0 +1,42 @@
+# Required pre-commit checklist
+
+Run this checklist before **every local commit**, even if nothing will be
+pushed. A failed check is a stop, not a reason to bypass it. Fix the issue or
+leave the change uncommitted.
+
+- [ ] **Scope:** Identify what the owner approved. Confirm every new or modified
+  path belongs to that change. Inspect `git status --short` and `git diff`;
+  stage explicit paths, not `git add .` or `git add -A`.
+- [ ] **Identity:** Confirm both `git var GIT_AUTHOR_IDENT` and
+  `git var GIT_COMMITTER_IDENT` use
+  `obinnaokechukwu <obinnaokechukwu@users.noreply.github.com>`. Check the
+  effective values, not just Git config. Do not commit as another identity.
+- [ ] **Public-history safety:** Review every staged file as if it were already
+  public. Exclude credentials, private links or filesystem paths, unpublished
+  notes or drafts, internal logs, local configs, unrelated files, and generated
+  build artifacts. Check what archives, PDFs, and other binary files contain
+  before staging them. Keep third-party material out unless redistribution is
+  authorized and the required notices are present. Deleting a file later does
+  not remove it from Git history.
+- [ ] **Staged review:** Run `git diff --cached --name-status`,
+  `git diff --cached --stat`, `git diff --cached --check`, and read the full
+  `git diff --cached`. Inspect new files, renames, symlinks, binaries, and
+  changes to verification or configuration. Check staged text for secrets and
+  personal data. Unstage anything unexpected. Do not bypass checkpoints,
+  weaken tests, or silently change theorem statements or thresholds.
+- [ ] **Verification:** Run the relevant local checks. For Lean changes, build
+  the selected Lake project on its pinned toolchain and check the named
+  declarations. For a result marked Palomar-ready, run Comparator and verify
+  the statement, allowed axioms, and honest metadata on the exact snapshot.
+  Proof modules may not use `sorry`, `admit`, or new axioms to hide gaps.
+  Deliberate holes belong only in the statement-only `Challenge.lean` and must
+  have a proved Solution counterpart at submission. Never infer that a theorem
+  or its Palomar package is complete from a partial or skipped check.
+- [ ] **Release boundary:** Do not change repository visibility or submit
+  anything to Palomar. The owner handles those actions manually. Before a push,
+  verify the origin and that `gh api user --jq .login` is
+  `obinnaokechukwu`. Verify the pushed commit and files on GitHub. Do not use
+  GitHub Actions or rewrite shared history.
+
+A release-ready snapshot also needs the owner-selected root license. Palomar
+scans all Lean source in the snapshot, not only the selected project.
