@@ -46,12 +46,11 @@ results/<result-slug>/
 
 ## README template
 
-Use these headings and replace each placeholder with the actual information:
+Put the abstract immediately after the title. Keep authorship in the submission
+metadata rather than a separate introductory line. Use these headings:
 
 ```markdown
 # [Paper title]
-
-[Author name.]
 
 ## Abstract
 

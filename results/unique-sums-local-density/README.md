@@ -1,7 +1,5 @@
 # Local density of sets with unique sums
 
-Obinna Okechukwu. This directory holds the Lean formalization and its submission configuration.
-
 ## Abstract
 
 Let $A$ and $B$ be sets of positive integers for which a sum $a+b$
