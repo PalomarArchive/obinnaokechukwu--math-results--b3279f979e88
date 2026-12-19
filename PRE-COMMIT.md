@@ -45,7 +45,8 @@ leave the change uncommitted.
   the manuscript itself just to supply the abstract. Include one compact
   **Paper:** line in the result README. Link both verified versions if the
   same paper is on Hexagon and arXiv, or just the available version. In the
-  root table, put the same short links below the title in the Project cell.
+  root table, label the links below the title in the Project cell as
+  `Lean: Code` and `Paper: Hexagon, arXiv`, using only verified links.
   Do not add a column or mix paper links into the original Source column.
 - [ ] **Staged review:** Run `git diff --cached --name-status`,
   `git diff --cached --stat`, `git diff --cached --check`, and read the full

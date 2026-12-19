@@ -8,10 +8,10 @@ next unused result number and the date the verified project was added, in
 `YYYY-MM-DD` format. Keep existing numbers and dates stable. Keep the source
 link short, such as author and year. Put full citations, additional sources,
 and submission status in the result README. In the index’s Project cell,
-put verified paper links on a second line under the project title link:
-`<br>[Hexagon](…)` or `<br>[Hexagon](…) · [arXiv](…)`. Do not add a column.
-Keep those URLs the same as the result README. Omit the second line when
-there is no verified public manuscript.
+write the paper title, then put labeled links on a second line. Use
+`<br>Lean: [Code](…) · Paper: [Hexagon](…), [arXiv](…)` when both paper links
+are verified. Keep the paper URLs the same as the result README. Omit
+` · Paper: …` when no public manuscript is verified. Do not add a column.
 
 ## Project layout
 
