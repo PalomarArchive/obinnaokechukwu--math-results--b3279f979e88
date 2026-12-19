@@ -7,8 +7,11 @@ to the root README table in the order No., Date, Project, Source. Use the
 next unused result number and the date the verified project was added, in
 `YYYY-MM-DD` format. Keep existing numbers and dates stable. Keep the source
 link short, such as author and year. Put full citations, additional sources,
-paper links, and submission status in the result README. Do not add a paper
-column to the index.
+and submission status in the result README. In the index’s Project cell,
+put verified paper links on a second line under the project title link:
+`<br>[Hexagon](…)` or `<br>[Hexagon](…) · [arXiv](…)`. Do not add a column.
+Keep those URLs the same as the result README. Omit the second line when
+there is no verified public manuscript.
 
 ## Project layout
 

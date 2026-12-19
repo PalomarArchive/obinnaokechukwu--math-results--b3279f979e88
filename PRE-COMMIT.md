@@ -44,8 +44,9 @@ leave the change uncommitted.
   and mathematical claims. Formatting may change for Markdown. Do not add
   the manuscript itself just to supply the abstract. Include one compact
   **Paper:** line in the result README. Link both verified versions if the
-  same paper is on Hexagon and arXiv, or just the available version. Keep
-  paper links out of the root table and separate from original sources.
+  same paper is on Hexagon and arXiv, or just the available version. In the
+  root table, put the same short links below the title in the Project cell.
+  Do not add a column or mix paper links into the original Source column.
 - [ ] **Staged review:** Run `git diff --cached --name-status`,
   `git diff --cached --stat`, `git diff --cached --check`, and read the full
   `git diff --cached`. Inspect new files, renames, symlinks, binaries, and
