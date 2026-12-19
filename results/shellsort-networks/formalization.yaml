@@ -1,0 +1,84 @@
+version: "v0.4"
+project:
+  name: "A tight lower bound for Shellsort networks"
+  description: >-
+    Lean formalization of matching size and depth bounds for complete-pass
+    Shellsort networks, with a summed inversion bound and a lower bound on the
+    number of distinct gaps for near-optimal size.
+  authors: ["Obinna Okechukwu"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Obinna Okechukwu"]
+classification:
+  arxiv: ["cs.DS", "math.CO"]
+  msc2020: ["68P10", "68Q17"]
+sources:
+  - title: "A tight lower bound for Shellsort networks"
+    authors: ["Obinna Okechukwu"]
+    type: "preprint"
+    location: "https://hexagonmath.org/2612.03996v1"
+    relationship: "formalizes"
+  - title: "Lower Bounds for Shellsort"
+    authors: ["C. Greg Plaxton", "Torsten Suel"]
+    type: "article"
+    id: "10.1006/jagm.1996.0825"
+    location: "https://doi.org/10.1006/jagm.1996.0825"
+    relationship: "background"
+    note: "Prior lower bound for arbitrary increment sequences."
+  - title: "A lower bound on the size of Shellsort sorting networks"
+    authors: ["Robert Cypher"]
+    type: "article"
+    id: "10.1137/0222006"
+    location: "https://doi.org/10.1137/0222006"
+    relationship: "background"
+    note: "Prior lower bound for decreasing increment sequences."
+status:
+  scope: >-
+    The targets are the size and depth theorem, the inversion bound over
+    independent worst permutations, and the distinct-gap consequence.
+    The proof library also includes the finite four-key example.
+    The result concerns complete passes on all reachable inputs and does
+    not assert a bound for adaptive Shellsort or arbitrary sorting networks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "ChatGPT Dot"
+      tool_setup: "AI-assisted adaptation of the original proofs, local Lean/Lake builds, and statement comparison."
+  notes: >-
+    The formalization and its packaging used AI assistance. The exact model
+    names for the original Lean development are not recorded here.
+fidelity:
+  divergences: >-
+    The inversion bound is phrased for any occurring positive gap satisfying
+    the same size bound, which includes the minimum-gap case. The third
+    compared statement is the distinct-gap conclusion of Corollary 7, not
+    its intermediate bound on the number of passes.
+review:
+  status: "agent-reviewed"
+  reviewers: ["Independent automated statement-fidelity reviewer"]
+  notes: >-
+    A separate automated check compared 25 model declarations and the three
+    theorem statements with the canonical Lean source and manuscript.
+    No external human peer review of this formalization is claimed.
+alignment:
+  namespace: "Shellsort"
+  statements:
+    - source: "Theorem 1"
+      lean: "Shellsort.Network.optimality"
+      module: "Shellsort.Optimality"
+      status: "proved"
+      note: "Matching lower and upper size and depth bounds for complete-pass networks."
+    - source: "Theorem 2"
+      lean: "Shellsort.inversion_bound"
+      module: "Shellsort.InversionBound"
+      status: "proved"
+      note: "Both inequalities, with the maxima taken separately over admissible permutations."
+    - source: "Corollary 7, distinct-gap consequence"
+      lean: "Shellsort.Network.sorting_distinct_gaps"
+      module: "Shellsort.NetworkLower"
+      status: "proved"
+      note: "A network within the size bound must use sufficiently many distinct gaps."
+acknowledgements: "Lean, Mathlib, and the Palomar template."

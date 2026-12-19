@@ -30,6 +30,10 @@ leave the change uncommitted.
   git ls-files --cached --ignored --exclude-standard -- .github/workflows/ results/
   ```
 
+- [ ] **Repository-wide Lean layout:** Run `python3 scripts/check-lean-layout.py`
+  after staging. It checks all indexed Lean files, including sibling projects,
+  for module headers, symlinks, UTF-8, and file-size limits. This does not
+  replace compiling the actual project or running Comparator.
 - [ ] **Result template:** Confirm new and changed result folders follow
   [RESULT-TEMPLATE.md](RESULT-TEMPLATE.md). Keep draft status explicit; do
   not commit placeholder results or duplicate layouts. Verify that the root
