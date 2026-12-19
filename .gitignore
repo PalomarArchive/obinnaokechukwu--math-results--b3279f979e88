@@ -1,4 +1,22 @@
+# No GitHub Actions workflows in this repository.
+/.github/workflows/
+
+# Keep result directories to Lean code and named project files.
+/results/**/*
+!/results/**/
+!/results/**/*.lean
+!/results/*/lean-toolchain
+!/results/*/lakefile.toml
+!/results/*/lake-manifest.json
+!/results/*/comparator.json
+!/results/*/formalization.yaml
+!/results/*/README.md
+
+# Never allow build trees or other private/generated files.
 .lake/
+/results/**/.github/
+/results/**/paper/
+/results/**/papers/
 *.olean
 *.ilean
 *.c.o
