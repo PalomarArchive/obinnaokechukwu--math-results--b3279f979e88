@@ -1,0 +1,101 @@
+version: v0.4
+project:
+  name: Improved zero-error bounds for the binary adder channel
+  description: Lean port of explicit zero-error sum-capacity converses for the binary adder
+    channel, seven strict achievable lower bounds, and the stronger two-sender capacity bounds
+    from Appendix A.
+  authors:
+  - Obinna Okechukwu
+  responsible_maintainers:
+  - Obinna Okechukwu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.IT
+  - math.CO
+  msc2020:
+  - 94A24
+  - 94B05
+sources:
+- title: Improved zero-error bounds for the binary adder channel
+  authors:
+  - Obinna Okechukwu
+  type: preprint
+  id: hexagon:2612.03442v1
+  location: https://hexagonmath.org/2612.03442v1
+  license: CC BY 4.0
+  relationship: formalizes
+- title: Determination of two vectors from the sum
+  authors:
+  - Bernt Lindström
+  type: article
+  id: doi:10.1016/S0021-9800(69)80038-4
+  location: https://doi.org/10.1016/S0021-9800(69)80038-4
+  relationship: background
+  note: Primary source for the unique integer-sum problem with two binary-vector books; Journal
+    of Combinatorial Theory 6(4), 402–407 (1969).
+status:
+  scope: Five exact Challenge targets on the zero-error sum capacity of independent binary
+    codebooks in an integer-sum channel. Table 1 gives seven strict achievable lower bounds,
+    not nominal Table 3 rates. Appendix A bounds the actual unrestricted two-sender capacity,
+    not merely a repeated-length estimate or a scalar relaxation. The exact capacity remains
+    open. Local stock Lean, statement Comparator, and three kernels have checked the Solution.
+    Not submitted to Palomar.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: ChatGPT Dot
+    tool_setup: AI-assisted source port and statement comparison.
+    prompting_notes: Preserve the original mathematical types and distinguish source checks
+      from proof and Comparator verification.
+  notes: AI assistance was used in porting and source review. The exact model names for the
+    original formalization are not recorded here.
+fidelity:
+  divergences: The five targets retain the canonical capacity definition and statement types.
+    The scalar-relaxation bracket and residual separation are outside the comparison selection;
+    no capacity equality is asserted.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Independent automated statement-fidelity reviewer
+  notes: The exact five types and 21 inlined definitions were checked against canonical Lean
+    and the manuscript. An independent check also verified the exhaustive 40 kernel slices
+    replacing the monolithic finite decision. Stock Lean and Comparator with Lean, NanoDa,
+    and con-ron passed. No external human peer review or Palomar editorial decision is claimed.
+alignment:
+  namespace: AdderBounds
+  statements:
+  - source: Theorem 1
+    lean: AdderBounds.two_sender_converse
+    module: AdderBounds.Two
+    note: Strict two-sender upper bound of 1.46015.
+    status: proved
+  - source: Theorem 2, equation (8)
+    lean: AdderBounds.all_sender_converse
+    module: AdderBounds.Upper
+    note: The explicit converse lies strictly below fair-sum entropy for every t at least
+      two.
+    status: proved
+  - source: Theorem 3, Table 1
+    lean: AdderBounds.table_one
+    module: AdderBounds.Table
+    note: Seven exact strict achievable lower bounds, for sender counts two to eight.
+    status: proved
+  - source: Appendix A
+    lean: AdderBounds.appendix_upper
+    module: AdderBounds.Residual
+    note: The stronger non-strict arithmetic upper bound on actual two-sender capacity.
+    status: proved
+  - source: Appendix A
+    lean: AdderBounds.residual_converse
+    module: AdderBounds.Residual
+    note: The stronger strict upper bound of 1.460132 on the same capacity.
+    status: proved
+acknowledgements: Lean, Mathlib, and the Palomar template.

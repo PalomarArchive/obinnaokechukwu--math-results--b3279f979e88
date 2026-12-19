@@ -7,6 +7,7 @@ One self-contained Lean project per paper or result.
 | 1 | 2026-12-19 | Local density of sets with unique sums<br>Lean: [Code](results/unique-sums-local-density/) · Paper: [Hexagon](https://hexagonmath.org/2612.04272v1) | [Erdős–Freud (1984)](https://www.renyi.hu/~p_erdos/1984-10.pdf#page=11) |
 | 2 | 2026-12-19 | A tight lower bound for Shellsort networks<br>Lean: [Code](results/shellsort-networks/) · Paper: [Hexagon](https://hexagonmath.org/2612.03996v1) | [Plaxton–Suel (1997)](https://doi.org/10.1006/jagm.1996.0825) |
 | 3 | 2026-12-19 | Independent blow-ups and the asymptotic spectrum of graphs<br>Lean: [Code](results/independent-blowups-graph-spectrum/) · Paper: [Hexagon](https://hexagonmath.org/2612.03806v1) | [Fritz–Roberson (2021)](https://arxiv.org/pdf/1901.01090v3#page=23) |
+| 4 | 2026-12-19 | Improved zero-error bounds for the binary adder channel<br>Lean: [Code](results/binary-adder-zero-error-bounds/) · Paper: [Hexagon](https://hexagonmath.org/2612.03442v1) | [Lindström (1969)](https://doi.org/10.1016/S0021-9800(69)80038-4) |
 
 Use the [result template](RESULT-TEMPLATE.md) for every project, and the
 [pre-commit checklist](PRE-COMMIT.md) before every commit.

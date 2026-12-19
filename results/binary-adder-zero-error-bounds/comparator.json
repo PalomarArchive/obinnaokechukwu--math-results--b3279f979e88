@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AdderBounds.two_sender_converse",
+    "AdderBounds.all_sender_converse",
+    "AdderBounds.table_one",
+    "AdderBounds.appendix_upper",
+    "AdderBounds.residual_converse"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
