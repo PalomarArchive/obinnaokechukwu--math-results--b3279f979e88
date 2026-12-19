@@ -40,7 +40,7 @@ Palomar-port verification is pending. Before marking the project ready:
 3. Run the module and axiom checks and local Comparator with
    `comparator.json`. Record exactly which headline declarations passed.
 4. Complete `formalization.yaml`, including provenance, automation, fidelity
-   and review status. The repository root must carry the owner's chosen license.
+   and review status. Use the repository-root Apache-2.0 license in the metadata.
 5. After the owner makes the repository public, submit this project's
    `comparator.json` with the exact pushed 40-character commit SHA.
    See [Palomar's submission guide](https://palomar-registry.org/how-to-submit).

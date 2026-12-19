@@ -32,7 +32,8 @@ leave the change uncommitted.
 
 - [ ] **Result template:** Confirm new and changed result folders follow
   [RESULT-TEMPLATE.md](RESULT-TEMPLATE.md). Keep draft status explicit; do
-  not commit placeholder results or duplicate layouts.
+  not commit placeholder results or duplicate layouts. Verify that the root
+  README links to the original problem source for each new result.
 - [ ] **Paper abstract:** Include the paper’s abstract in each result README.
   Compare it with the current authorized manuscript, preserving its wording
   and mathematical claims. Formatting may change for Markdown. Do not add

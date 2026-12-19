@@ -2,7 +2,9 @@
 
 Use this template for every result in this repository. Use one folder per
 paper or independently submitted result. A paper's related headline theorems
-can share one project; unrelated results should have separate folders.
+can share one project; unrelated results should have separate folders. Add it
+to the root README table with a link to the original problem source. Prefer
+the primary source and include a page, conjecture, or problem number when known.
 
 ## Project layout
 
