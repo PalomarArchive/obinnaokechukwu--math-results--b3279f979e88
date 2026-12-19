@@ -28,24 +28,25 @@ Problem 1.5.
 
 ## Palomar status
 
-The original Lean project proved all three theorems and four corollaries on
-Lean 4.34.1. This package is **not yet ready to submit**. The target toolchain is
-Lean 4.35.0; port the proof modules and recheck them on the matched Mathlib
-release. Do not interpret the toolchain file as proof of a successful port.
+The full Lean port passed locally on Lean 4.35.0. The three headline theorems
+and the real-cutoff transfer passed Comparator with Lean's kernel, NanoDa,
+and con-ron. The four corollaries are included in the Lean library but are
+not advertised as separate Comparator results. Not registered with Palomar.
 
-The selected project directory will be `results/unique-sums-local-density`.
 ## Local verification
 
-Palomar-port verification is pending. Before marking the project ready:
+Run these from this directory with the pinned Lean toolchain and Mathlib:
 
-1. Pin the Mathlib commit and Lake manifest in this directory; build locally.
-2. Put the faithful statement surface in `Challenge.lean` and the corresponding
-   proved statements in `Solution.lean`. Keep the Challenge import closure
-   within the current Palomar policy.
-3. Run the module and axiom checks and local Comparator with
-   `comparator.json`. Record exactly which headline declarations passed.
-4. Complete `formalization.yaml`, including provenance, automation, fidelity
-   and review status. Use the repository-root Apache-2.0 license in the metadata.
-5. After the owner makes the repository public, submit this project's
-   `comparator.json` with the exact pushed 40-character commit SHA.
-   See [Palomar's submission guide](https://palomar-registry.org/how-to-submit).
+```sh
+lake build
+lake comparator --config comparator.json
+```
+
+The local replay checked all 49 proof modules, the Challenge, and the Solution.
+The statement comparison used separate exports of the exact checked modules,
+then checked the Solution with the three kernels. All four advertised
+declarations use only `propext`, `Classical.choice`, and `Quot.sound`.
+
+After the owner makes the repository public, submit the full commit SHA and
+`results/unique-sums-local-density/comparator.json`. See
+[Palomar's submission guide](https://palomar-registry.org/how-to-submit).

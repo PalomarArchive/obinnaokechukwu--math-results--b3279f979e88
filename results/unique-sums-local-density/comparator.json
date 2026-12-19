@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "UniqueSums.explicit_local_density",
+    "UniqueSums.exact_dyadic_criterion",
+    "UniqueSums.Extremal.sharp_fourth_root_law",
+    "UniqueSums.Extremal.real_cut_rates"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

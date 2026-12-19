@@ -1,0 +1,96 @@
+version: "v0.4"
+project:
+  name: "Local density of sets with unique sums"
+  description: >-
+    Lean formalization of a set and its double with unique sums and dense local
+    counts, an exact budget criterion for simultaneous dyadic-cell lower
+    bounds, and the optimal fourth-root exponent in the tradeoff between
+    density and the product of counting functions.
+  authors:
+    - "Obinna Okechukwu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Obinna Okechukwu"
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B30"]
+sources:
+  - title: "Local density of sets with unique sums"
+    authors: ["Obinna Okechukwu"]
+    type: "preprint"
+    location: "https://hexagonmath.org/pdf/2612.04272v1"
+    relationship: "formalizes"
+  - title: "On disjoint sets of differences"
+    authors: ["Paul Erdős", "Robert Freud"]
+    type: "article"
+    location: "https://www.renyi.hu/~p_erdos/1984-10.pdf#page=11"
+    relationship: "background"
+    note: "Equation (26), p. 109, is the conjectural local increment bound addressed by Theorem 1."
+  - title: "On disjoint sets"
+    authors: ["Jin-Hui Fang", "Csaba Sándor"]
+    type: "article"
+    id: "arXiv:2208.11357"
+    location: "https://arxiv.org/abs/2208.11357"
+    relationship: "background"
+    note: "Problem 1.5 asks for the stronger square-root exponent contradicted by the sharpness result."
+status:
+  scope: >-
+    The Comparator target covers the three headline theorems and the real-cut
+    transfer connecting the third theorem's natural-index counting limits to
+    the manuscript. The four corollaries are included in the Lean library but are not advertised
+    as separate Comparator statements. Optimality
+    concerns the exponent, not the coefficient 5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "ChatGPT Dot"
+      tool_setup: "AI-assisted source adaptation, local Lean/Lake builds, and statement comparison."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local workstation"
+      prompting_notes: "Port the existing proof; preserve the manuscript statement types and proof bodies where possible."
+  spend_usd: "not tracked"
+  notes: >-
+    The formalization and packaging used AI assistance. The exact underlying
+    model names for the original Lean development are not recorded here.
+fidelity:
+  divergences: >-
+    The sharpness statement uses natural cutoff indices for its counting
+    limits, with a separately compared real-cut equivalence.
+review:
+  status: "agent-reviewed"
+  reviewers: ["Independent automated statement-fidelity reviewer"]
+  notes: >-
+    An independent automated check compared the 23 inline Challenge declarations
+    and four advertised statements against the original Lean source and the
+    corresponding manuscript claims. No external human peer review of the
+    formalization is claimed.
+alignment:
+  namespace: "UniqueSums"
+  statements:
+    - source: "Theorem 1"
+      lean: "UniqueSums.explicit_local_density"
+      module: "UniqueSums.LocalDensity"
+      status: "proved"
+      note: "Explicit set and its literal double, with local lower bounds for every fixed positive relative length."
+    - source: "Theorem 2"
+      lean: "UniqueSums.exact_dyadic_criterion"
+      module: "UniqueSums.BudgetSufficiency"
+      status: "proved"
+      note: "Both directions of the exact dyadic budget criterion."
+    - source: "Theorem 3"
+      lean: "UniqueSums.Extremal.sharp_fourth_root_law"
+      module: "UniqueSums.Sharpness"
+      status: "proved"
+      note: "Fourth-root upper bound and counterexamples to every larger exponent."
+    - source: "Theorem 3, real-cut interpretation"
+      lean: "UniqueSums.Extremal.real_cut_rates"
+      module: "UniqueSums.RealCuts"
+      status: "proved"
+      note: "Equivalence of real and natural cutoff rates used by the headline inequality."
+acknowledgements: "Lean, Mathlib, and the Palomar template."
