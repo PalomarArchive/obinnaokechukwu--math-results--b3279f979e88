@@ -1,0 +1,2 @@
+# These formalizations use Lean 4.
+*.lean linguist-language=Lean4
