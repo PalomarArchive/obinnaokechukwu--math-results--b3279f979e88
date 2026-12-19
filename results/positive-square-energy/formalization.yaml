@@ -1,0 +1,127 @@
+version: v0.4
+project:
+  name: Positive square energy above the unicyclic threshold
+  description: Strict positive square energy gaps, ordinary equality and Randić ratio bounds, and
+    sharpness for exactly two simple cycles.
+  authors:
+  - Obinna Okechukwu
+  responsible_maintainers:
+  - Obinna Okechukwu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C50
+  - 05C09
+sources:
+- title: Positive square energy above the unicyclic threshold
+  authors:
+  - Obinna Okechukwu
+  type: paper
+  id: hexagon:2612.03850v2
+  location: https://hexagonmath.org/2612.03850v2
+  license: HEX 1.0
+  relationship: formalizes
+- title: Refinement of a conjecture on positive square energy of graphs
+  authors:
+  - Saieed Akbari
+  - Hitesh Kumar
+  - Bojan Mohar
+  - Shivaramakrishna Pragada
+  - Shengtong Zhang
+  type: paper
+  id: arXiv:2506.07264
+  location: https://arxiv.org/abs/2506.07264
+  relationship: background
+  note: Conjecture 1.2 and equality/triangle questions 9.3–9.4.
+status:
+  scope: Fifteen exact statements, with sharpness only for exactly two simple cycles. The unrestricted
+    sharp constant is open; the computational survey is not formalized. The 140-module Lean 4.35.0
+    port passed stock Lean, the 15 axiom checks, and local Comparator on Lean, nanoda, and con-ron.
+    No hosted preflight or Palomar submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: ChatGPT Dot, Lean 4 with Mathlib
+    tool_setup: AI-assisted exact port, guarded stock builds, axiom checks, and three-kernel Comparator.
+fidelity:
+  divergences: Exact canonical expressions preserved in the statement surface. Cycles counted by
+    undirected edge sets. Unrestricted constant and computational survey are not asserted as established
+    Lean theorems.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Independent automated source and statement-fidelity reviewer
+  notes: Independent source review and exported interface comparison preceded the local Lean and
+    three-kernel Comparator checks. No external human peer review or Palomar decision is claimed.
+alignment:
+  namespace: PositiveSquareEnergy
+  statements:
+  - source: (4.1)
+    lean: PositiveSquareEnergy.strongGap
+    module: PositiveSquareEnergy.Gap
+    status: proved
+  - source: Theorem 1.2
+    lean: PositiveSquareEnergy.hermitianGap
+    module: PositiveSquareEnergy.Gap
+    status: proved
+  - source: Theorem 1.1
+    lean: PositiveSquareEnergy.ordinaryGap
+    module: PositiveSquareEnergy.Gap
+    status: proved
+  - source: Table 1
+    lean: PositiveSquareEnergy.ordinary_rank_table
+    module: PositiveSquareEnergy.Ordinary
+    status: proved
+  - source: Corollary 1.3
+    lean: PositiveSquareEnergy.graphPositiveEnergy_eq_card_iff
+    module: PositiveSquareEnergy.Ordinary
+    status: proved
+  - source: Corollary 1.3
+    lean: PositiveSquareEnergy.graphPositiveEnergy_gt_card_of_triangle
+    module: PositiveSquareEnergy.Ordinary
+    status: proved
+  - source: Section 4, Arbitrary phases
+    lean: PositiveSquareEnergy.min_energy_ge_card_sub_one
+    module: PositiveSquareEnergy.ArbitraryPhases
+    status: proved
+  - source: Theorem 5.1
+    lean: PositiveSquareEnergy.randic_ratio
+    module: PositiveSquareEnergy.RandicRatio
+    status: proved
+  - source: Theorem 5.1, order-two exception
+    lean: PositiveSquareEnergy.randic_ratio_complete_two
+    module: PositiveSquareEnergy.RandicRatio
+    status: proved
+  - source: Proposition 5.2, edgeless case
+    lean: PositiveSquareEnergy.triangleFree_edgeless
+    module: PositiveSquareEnergy.TriangleFree
+    status: proved
+  - source: Proposition 5.2
+    lean: PositiveSquareEnergy.triangleFree
+    module: PositiveSquareEnergy.TriangleFree
+    status: proved
+  - source: Proposition 5.2
+    lean: PositiveSquareEnergy.triangleFree_eq_iff
+    module: PositiveSquareEnergy.TriangleFree
+    status: proved
+  - source: Proposition 6.1
+    lean: PositiveSquareEnergy.ExactlyTwoCycles.gap_gt
+    module: PositiveSquareEnergy.TwoCycleBound
+    status: proved
+  - source: Proposition 6.1
+    lean: PositiveSquareEnergy.sInf_twoCycleGaps
+    module: PositiveSquareEnergy.SharpGap
+    status: proved
+  - source: Section 6, final displayed bounds
+    lean: PositiveSquareEnergy.ordinaryGapInf_bounds
+    module: PositiveSquareEnergy.GapSets
+    status: proved

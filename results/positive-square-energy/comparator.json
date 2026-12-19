@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PositiveSquareEnergy.strongGap",
+    "PositiveSquareEnergy.hermitianGap",
+    "PositiveSquareEnergy.ordinaryGap",
+    "PositiveSquareEnergy.ordinary_rank_table",
+    "PositiveSquareEnergy.graphPositiveEnergy_eq_card_iff",
+    "PositiveSquareEnergy.graphPositiveEnergy_gt_card_of_triangle",
+    "PositiveSquareEnergy.min_energy_ge_card_sub_one",
+    "PositiveSquareEnergy.randic_ratio",
+    "PositiveSquareEnergy.randic_ratio_complete_two",
+    "PositiveSquareEnergy.triangleFree_edgeless",
+    "PositiveSquareEnergy.triangleFree",
+    "PositiveSquareEnergy.triangleFree_eq_iff",
+    "PositiveSquareEnergy.ExactlyTwoCycles.gap_gt",
+    "PositiveSquareEnergy.sInf_twoCycleGaps",
+    "PositiveSquareEnergy.ordinaryGapInf_bounds"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
