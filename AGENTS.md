@@ -30,5 +30,6 @@ Do not run GitHub Actions for this repository.
 ## Result contents
 
 Keep result directories to Lean source and files required by Lake or Palomar.
-Do not add manuscripts, paper build scripts, GitHub Actions workflows,
-or generated build artifacts.
+Put scripts deliberately approved for this repo in root `scripts/` or the
+result’s `scripts/`. Review them under the pre-commit checklist. Do not add
+manuscripts, GitHub Actions workflows, or generated build artifacts.

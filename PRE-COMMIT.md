@@ -19,9 +19,11 @@ leave the change uncommitted.
   authorized and the required notices are present. Deleting a file later does
   not remove it from Git history.
 - [ ] **Lean-only contents:** Under `results/`, allow only Lean sources, the
-  project README, and Lake or Palomar configuration listed in `.gitignore`.
-  GitHub Actions workflows, manuscripts, paper scripts, and generated outputs
-  are barred. Run the following after staging. It must print nothing; it checks
+  project README, and Lake or Palomar configuration listed in `.gitignore`,
+  plus approved scripts in a dedicated `scripts/` directory. Review scripts
+  as code; their folder is not approval. GitHub Actions workflows, manuscripts,
+  and generated outputs are barred. Run the following after staging. It must
+  print nothing; it checks
   the Git index and catches files force-added despite `.gitignore`:
 
   ```sh
