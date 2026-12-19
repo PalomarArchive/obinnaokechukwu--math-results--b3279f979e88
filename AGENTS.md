@@ -24,7 +24,8 @@ git config --local user.name obinnaokechukwu
 git config --local user.email obinnaokechukwu@users.noreply.github.com
 ```
 
-Keep this repository private unless the owner explicitly authorizes publishing.
+Do not change repository visibility or submit results to Palomar. Publish
+only locally verified results explicitly authorized by the owner.
 Do not run GitHub Actions for this repository.
 
 ## Result contents
@@ -33,6 +34,7 @@ Use [RESULT-TEMPLATE.md](RESULT-TEMPLATE.md) for every new result. Reuse its
 layout and README headings when updating existing results.
 
 Keep result directories to Lean source and files required by Lake or Palomar.
-Put scripts deliberately approved for this repo in root `scripts/` or the
-result’s `scripts/`. Review them under the pre-commit checklist. Do not add
-manuscripts, GitHub Actions workflows, or generated build artifacts.
+Put a script that serves one result in that result’s `scripts/` directory.
+Reserve root `scripts/` for repository-wide tools. Review all scripts under
+the pre-commit checklist. Do not add manuscripts, GitHub Actions workflows,
+or generated build artifacts.

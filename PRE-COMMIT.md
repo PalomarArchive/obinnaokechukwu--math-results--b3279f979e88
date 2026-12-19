@@ -20,8 +20,9 @@ leave the change uncommitted.
   not remove it from Git history.
 - [ ] **Lean-only contents:** Under `results/`, allow only Lean sources, the
   project README, and Lake or Palomar configuration listed in `.gitignore`,
-  plus approved scripts in a dedicated `scripts/` directory. Review scripts
-  as code; their folder is not approval. GitHub Actions workflows, manuscripts,
+  plus approved scripts in that result’s `scripts/` directory. Confirm root
+  `scripts/` contains only tools shared by the repository. Review scripts as
+  code; their folder is not approval. GitHub Actions workflows, manuscripts,
   and generated outputs are barred. Run the following after staging. It must
   print nothing; it checks
   the Git index and catches files force-added despite `.gitignore`:

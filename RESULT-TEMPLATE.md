@@ -23,7 +23,7 @@ results/<result-slug>/
   formalization.yaml
   <ProofNamespace>/
     ... .lean
-  scripts/                    # only if intentionally added and reviewed
+  scripts/                    # reviewed scripts for this result only
 ```
 
 - Use a stable lowercase slug. Keep the Lake project and toolchain pins in the
@@ -42,8 +42,9 @@ results/<result-slug>/
   Do not add empty proof files, example theorems, dummy metadata, manifests
   unrelated to the real build, or a fake passing Comparator configuration.
 - Do not add manuscripts, GitHub Actions workflows, or generated build outputs.
-  Only deliberately added scripts belong in `scripts/`. The owner chooses
-  the single repository-root license, makes the repo public, and submits.
+  Put approved result-specific scripts under this result’s `scripts/`.
+  Reserve root `scripts/` for shared repository tools. The owner controls
+  visibility and submits to Palomar; the repo-root license covers the code.
 
 ## README template
 

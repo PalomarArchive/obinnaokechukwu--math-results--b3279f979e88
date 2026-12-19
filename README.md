@@ -1,7 +1,6 @@
 # Math results
 
-One self-contained project per paper or result. Work stays private until the
-owner makes the repository public and submits selected results to Palomar.
+One self-contained Lean project per paper or result.
 
 | No. | Date | Project | Source |
 | ---: | --- | --- | --- |
