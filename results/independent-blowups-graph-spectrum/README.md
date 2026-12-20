@@ -30,13 +30,16 @@ is multiplicative under the lexicographic product.
 
 ## Palomar status
 
+Registered as [PALOMAR-2026-12-20-000066](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000066).
+Version 1 verifies source commit `9658938558d2f04c023b9082f6213f5513a0276f`.
+
 The nine submission statements cover the ratio, multiplicativity criterion,
 minimal spectral points, the blow-up rate, the pentagon witnesses,
 Fritz non-density, sampling, and equality of the independence-count tests.
 The separation follows from the strict spectral witnesses together with
 the equality of those tests. All 62 proof modules compiled locally.
 Comparator accepted all nine statements with the Lean, NanoDa, and
-con-ron kernels. The package has not been submitted to Palomar.
+con-ron kernels.
 
 ## Local verification
 
@@ -46,7 +49,3 @@ From the result directory on the pinned Lean toolchain:
 lake build
 lake comparator --config comparator.json
 ```
-
-Use the full commit SHA and
-`results/independent-blowups-graph-spectrum/comparator.json` to submit with
-[Palomar](https://submit.palomar-registry.org/).
