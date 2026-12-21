@@ -18,7 +18,7 @@ the switch patterns of one sender while a large fibre of the same
 matrix supplies words for another. The resulting rates improve on
 published constructions for $2\le t\le8$.
 
-**Paper:** [Hexagon](https://hexagonmath.org/2612.03442v1)
+**Lean:** [Code](https://github.com/obinnaokechukwu/math-results/tree/main/results/binary-adder-zero-error-bounds), [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000121&version=1) · **Paper:** [Hexagon](https://hexagonmath.org/2612.03442v1)
 
 ## Original problem sources
 
@@ -26,7 +26,7 @@ Bernt Lindström, [“Determination of two vectors from the sum”](https://doi.
 
 ## Palomar status
 
-Verified locally. All 114 proof modules compiled, and Comparator matched all five statements. Lean, NanoDa, and con-ron accepted the Solution; the axiom audit found only the three standard axioms listed below. The project has not been submitted to Palomar.
+Verified locally. All 114 proof modules compiled, and Comparator matched all five statements. Lean, NanoDa, and con-ron accepted the Solution; the axiom audit found only the three standard axioms listed below. Registered in Palomar as `PALOMAR-2026-12-21-000121`, version 1, at source commit `47b976515d9490cda3f1448e77754bfba21077d6`.
 
 The five comparison targets concern the actual zero-error sum capacity $C_0(t)$ of independent binary codebooks with distinct integer sums. Rates are in bits per channel use.
 
