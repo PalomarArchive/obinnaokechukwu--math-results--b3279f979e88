@@ -4,7 +4,7 @@
 
 The Wiener index of an orientation is the sum of directed distances over ordered pairs, with unreachable pairs contributing zero. Let $F$ be any orientation of a graph $H$ with at least one edge, and let $b,k$ be positive integers. We construct a $k$-connected graph of diameter two and chromatic number $\chi(H)+1$ containing an induced copy of $H$. Exactly two orientations minimize the Wiener index. They are reversals of one another; one restricts to $F$ and preserves all its directed distances. Every other orientation exceeds the minimum by at least $b$. A directed even cycle thus disproves the conjecture of Knor, Škrekovski and Tepeh that every graph has an acyclic minimizer, even for three-colorable graphs. We also express the minimum for odd subdivisions in terms of the maximum cut of the original graph. The decision problem for the minimum is NP-complete even on three-colorable graphs of arbitrarily large girth.
 
-**Paper:** [Hexagon](https://hexagonmath.org/2612.03268v1)
+**Lean:** [Code](https://github.com/obinnaokechukwu/math-results/tree/main/results/wiener-orientations), [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000125&version=1) · **Paper:** [Hexagon](https://hexagonmath.org/2612.03268v1)
 
 ## Original problem sources
 
@@ -14,7 +14,7 @@ The Wiener index of an orientation is the sum of directed distances over ordered
 
 ## Palomar status
 
-Verified locally; not submitted to Palomar. The eight Comparator targets cover the forcing and cyclic-gap results, the explicit 18,496-vertex example, arbitrary odd subdivisions, the graph-level cut reduction, and the exact certificate characterization and fixed-girth test-count bound. The check count does not give a polynomial-time search for certificates.
+Verified locally. Registered in Palomar as `PALOMAR-2026-12-21-000125`, version 1, at source commit `47b976515d9490cda3f1448e77754bfba21077d6`. The eight Comparator targets cover the forcing and cyclic-gap results, the explicit 18,496-vertex example, arbitrary odd subdivisions, the graph-level cut reduction, and the exact certificate characterization and fixed-girth test-count bound. The check count does not give a polynomial-time search for certificates.
 
 The original decision-completeness declarations use the manuscript’s normalized-input word model, conditional on the named `Word.Hard Word.cutProblem` hypothesis. The historical reachability implications likewise retain their cited inputs as hypotheses, not as separately checked results. Neither is a dependency of the main forcing theorem.
 
