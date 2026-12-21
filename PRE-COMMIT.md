@@ -42,12 +42,15 @@ leave the change uncommitted.
 - [ ] **Paper abstract:** Include the paper’s abstract in each result README.
   Compare it with the current authorized manuscript, preserving its wording
   and mathematical claims. Formatting may change for Markdown. Do not add
-  the manuscript itself just to supply the abstract. Include one compact
-  **Paper:** line in the result README. Link both verified versions if the
-  same paper is on Hexagon and arXiv, or just the available version. In the
-  root table, label the links below the title in the Project cell as
-  `Lean: Code` and `Paper: Hexagon, arXiv`, using only verified links.
-  Do not add a column or mix paper links into the original Source column.
+  the manuscript itself just to supply the abstract.
+- [ ] **Result links:** Use the same compact labels and order in both READMEs:
+  `Code:`, `Hexagon:`, `arXiv:`, `Palomar:`, then other verified
+  destinations if useful. Omit any unavailable or unverified link and its
+  label. In the root README, put the links below the title in the Project
+  cell, not in new columns or in Source. Match paper versions between the
+  two READMEs. Use `Palomar:` only for the exact public Registry entry
+  matching the result and its registered source commit, never for a
+  submission, preflight, or private status URL.
 - [ ] **Staged review:** Run `git diff --cached --name-status`,
   `git diff --cached --stat`, `git diff --cached --check`, and read the full
   `git diff --cached`. Inspect new files, renames, symlinks, binaries, and
