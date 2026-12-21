@@ -9,11 +9,12 @@ next unused result number and the date the verified project was added, in
 link short, such as author and year. Put full citations, additional sources,
 and submission status in the result README. In the index’s Project cell,
 write the paper title, then put the available links on a second line. Use
-`<br>Code: [Lean](…) · Hexagon: [Paper](…) · arXiv: [Paper](…) · Palomar: [Registry](…)`
-as the pattern, in that order. The Code link points to the result directory.
-Keep the external URLs the same as in the result README. Omit any unavailable
-or unverified link and its label. Add other verified destinations only when
-useful, with short labels. Do not add columns or put these links in Source.
+`<br>Lean: [Code](…), [Palomar](…) · Paper: [Hexagon](…), [arXiv](…)`
+as the pattern. The Code link points to the result directory. Keep commas
+within each group and a middle dot between groups. Keep external URLs the same
+in both READMEs. Omit unavailable or unverified links and empty groups. Use
+short labels for any other verified destinations in the appropriate group.
+Do not add columns or put these links in Source.
 
 ## Project layout
 
@@ -56,15 +57,15 @@ results/<result-slug>/
 
 Put the abstract immediately after the title. Keep authorship in the submission
 metadata rather than a separate introductory line. After the abstract, add
-a compact line of labeled links in the same order as the index: **Code:**
-for the Lean project, **Hexagon:** and **arXiv:** for matching paper versions,
-and **Palomar:** for the exact public Registry entry. Verify the paper title,
-authors, and version, and verify that the Registry entry matches this result
-and its registered source commit. Do not substitute a Palomar submission,
-preflight, or private status URL. Omit unavailable or unverified links and
-their labels. If no public manuscript link is verified, say so without linking
-an unpublished draft or substituting the original problem source. Use these
-headings:
+the same compact link line as in the index. Under **Lean:** put **Code**
+for the Lean project and **Palomar** for the exact public Registry entry.
+Under **Paper:** put **Hexagon** and **arXiv** for matching paper versions.
+Verify the paper title, authors, and version, and verify that the Registry
+entry matches this result and its registered source commit. Do not substitute
+a Palomar submission, preflight, or private status URL. Omit unavailable or
+unverified links and empty groups. If no public manuscript link is verified,
+say so without linking an unpublished draft or substituting the original
+problem source. Use these headings:
 
 ```markdown
 # [Paper title]
@@ -74,7 +75,7 @@ headings:
 [Exact paper abstract. Adapt LaTeX notation to Markdown without changing the
 wording or mathematical claims.]
 
-**Code:** [Lean](./) · **Hexagon:** [Paper](<versioned record URL>) · **arXiv:** [Paper](<versioned abstract URL>) · **Palomar:** [Registry](<public registry entry URL>)
+**Lean:** [Code](./), [Palomar](<public registry entry URL>) · **Paper:** [Hexagon](<versioned record URL>), [arXiv](<versioned abstract URL>)
 
 ## Original problem sources
 

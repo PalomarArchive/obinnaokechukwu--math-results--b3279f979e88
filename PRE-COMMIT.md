@@ -43,14 +43,14 @@ leave the change uncommitted.
   Compare it with the current authorized manuscript, preserving its wording
   and mathematical claims. Formatting may change for Markdown. Do not add
   the manuscript itself just to supply the abstract.
-- [ ] **Result links:** Use the same compact labels and order in both READMEs:
-  `Code:`, `Hexagon:`, `arXiv:`, `Palomar:`, then other verified
-  destinations if useful. Omit any unavailable or unverified link and its
-  label. In the root README, put the links below the title in the Project
-  cell, not in new columns or in Source. Match paper versions between the
-  two READMEs. Use `Palomar:` only for the exact public Registry entry
-  matching the result and its registered source commit, never for a
-  submission, preflight, or private status URL.
+- [ ] **Result links:** Use the same compact grouping in both READMEs:
+  `Lean: Code, Palomar · Paper: Hexagon, arXiv`. Use commas within groups
+  and a middle dot between groups. Omit unavailable or unverified links and
+  empty groups. In the root README, put the links below the title in the
+  Project cell, not in new columns or in Source. Match paper versions between
+  the two READMEs. Link Palomar only to the exact public Registry entry for
+  the result and its registered source commit, never to a submission,
+  preflight, or private status URL.
 - [ ] **Staged review:** Run `git diff --cached --name-status`,
   `git diff --cached --stat`, `git diff --cached --check`, and read the full
   `git diff --cached`. Inspect new files, renames, symlinks, binaries, and
