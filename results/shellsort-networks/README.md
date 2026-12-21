@@ -23,7 +23,7 @@ these separate worst cases. They need not occur on the same input,
 so the bound does not determine the worst running time of adaptive
 Shellsort.
 
-**Paper:** [Hexagon](https://hexagonmath.org/2612.03996v1)
+**Lean:** [Code](./), [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000011&version=1) · **Paper:** [Hexagon](https://hexagonmath.org/2612.03996v1)
 
 ## Original problem sources
 
@@ -37,8 +37,8 @@ running time of adaptive Shellsort. The compared statements cover the main
 size-and-depth theorem, the inversion bound, and the distinct-gap conclusion.
 All 21 original mathematical proof modules passed the local Lean 4.35.0
 port. The three compared statements passed Comparator from the exact checked
-exports, with the Lean, NanoDa, and con-ron kernels. Not registered with
-Palomar.
+exports, with the Lean, NanoDa, and con-ron kernels. Version 1 is registered
+with Palomar.
 
 ## Local verification
 
@@ -48,7 +48,3 @@ From this directory on the pinned toolchain:
 lake build
 lake comparator --config comparator.json
 ```
-
-The owner submits the full commit SHA and
-`results/shellsort-networks/comparator.json` after making the repository public.
-See [Palomar's submission guide](https://palomar-registry.org/how-to-submit).

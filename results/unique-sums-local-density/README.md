@@ -19,7 +19,7 @@ $\mathrm{IN}\le5(2-\mathrm{SP})^{1/4}$ and show that no larger exponent is possi
 This disproves the conjectural square-root bound in Fang and Sándor's
 Problem 1.5.
 
-**Paper:** [Hexagon](https://hexagonmath.org/2612.04272v1)
+**Lean:** [Code](./), [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000010&version=1) · **Paper:** [Hexagon](https://hexagonmath.org/2612.04272v1)
 
 ## Original problem sources
 
@@ -31,7 +31,7 @@ Problem 1.5.
 The full Lean port passed locally on Lean 4.35.0. The three headline theorems
 and the real-cutoff transfer passed Comparator with Lean's kernel, NanoDa,
 and con-ron. The four corollaries are included in the Lean library but are
-not advertised as separate Comparator results. Not registered with Palomar.
+not advertised as separate Comparator results. Version 1 is registered with Palomar.
 
 ## Local verification
 
@@ -46,7 +46,3 @@ The local replay checked all 49 proof modules, the Challenge, and the Solution.
 The statement comparison used separate exports of the exact checked modules,
 then checked the Solution with the three kernels. All four advertised
 declarations use only `propext`, `Classical.choice`, and `Quot.sound`.
-
-After the owner makes the repository public, submit the full commit SHA and
-`results/unique-sums-local-density/comparator.json`. See
-[Palomar's submission guide](https://palomar-registry.org/how-to-submit).
