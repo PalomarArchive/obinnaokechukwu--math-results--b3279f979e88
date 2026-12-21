@@ -30,7 +30,7 @@ is multiplicative under the lexicographic product.
 
 ## Palomar status
 
-Registered as [PALOMAR-2026-12-20-000066](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000066).
+Registered as [PALOMAR-2026-12-20-000066](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000066).
 Version 1 verifies source commit `9658938558d2f04c023b9082f6213f5513a0276f`.
 
 The nine submission statements cover the ratio, multiplicativity criterion,
