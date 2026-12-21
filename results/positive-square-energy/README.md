@@ -17,14 +17,14 @@ $\sqrt{s^+(G)}/R(G)$, where $R(G)$ is the Randić index.
 For connected graphs with exactly two simple cycles, the infimum
 of $s^+(G)-n$ is $5-2\sqrt5$.
 
-**Paper:** [Hexagon](https://hexagonmath.org/2612.03850v2)
+**Lean:** [Code](https://github.com/obinnaokechukwu/math-results/tree/main/results/positive-square-energy), [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000127&version=1) · **Paper:** [Hexagon](https://hexagonmath.org/2612.03850v2)
 
 ## Original problem sources
 - Akbari, Kumar, Mohar, Pragada and Zhang, [Refinement of a conjecture on positive square energy of graphs](https://arxiv.org/abs/2506.07264), Conjecture 1.2 and the equality/triangle questions in Conjectures 9.3–9.4.
 
 ## Palomar status
 
-Passed local Comparator; not submitted to Palomar. Hosted preflight has not run. The Challenge advertises the strict ordinary, Hermitian and attachment-infimum bounds; ordinary classification; the arbitrary-phase lower bound; the sharp Randić ratio and its order-two exception; triangle-free comparison and equality; the strict and sharp results for exactly two simple cycles; and the full-class interval for the gap infimum. The full-class sharp constant remains open. “Exactly two simple cycles” counts distinct undirected cycle edge sets and is not interchangeable with cycle rank two. The manuscript’s graph census is computational and is not claimed as a Lean theorem.
+Passed local Comparator. Registered in Palomar as `PALOMAR-2026-12-21-000127`, version 1, at source commit `47b976515d9490cda3f1448e77754bfba21077d6`. The Challenge advertises the strict ordinary, Hermitian and attachment-infimum bounds; ordinary classification; the arbitrary-phase lower bound; the sharp Randić ratio and its order-two exception; triangle-free comparison and equality; the strict and sharp results for exactly two simple cycles; and the full-class interval for the gap infimum. The full-class sharp constant remains open. “Exactly two simple cycles” counts distinct undirected cycle edge sets and is not interchangeable with cycle rank two. The manuscript’s graph census is computational and is not claimed as a Lean theorem.
 
 ## Local verification
 
