@@ -187,20 +187,32 @@ theorem anchor_ratio_tendsto {n : ℕ} (H : Finset (Finset (Fin n))) (hH : ∀ S
   push_cast
   rw [add_div,div_self h]
 
+/-- Positivity proof field for the ratio-bound graph, retaining
+the original implicit multiplicity index. -/
+theorem anchor_graph_ratio_bounds_positive_coordinates {n : ℕ} (_hn : 0<n)
+    {_b : ℕ} : 1≤n+1 := by
+  omega
+
 /-- Literal finite graph dimensions from the anchored arbitrary family,
 not a surrogate integer objective. -/
 theorem anchor_graph_ratio_bounds {n : ℕ} (H : Finset (Finset (Fin n)))
     (hn : 0<n) (hNE : H.Nonempty) (hH : ∀ S∈H,S.Nonempty) {b : ℕ} (hb : 0<b) :
-    let G := separatedCutGraph (X:=ℕ) (by omega : 1≤n+1) (anchorCutFamily H hn hH)
+    let G := separatedCutGraph (X:=ℕ)
+      (@anchor_graph_ratio_bounds_positive_coordinates n hn b) (anchorCutFamily H hn hH)
     1+tauStar H≤((D_b G b).toNat:ℝ)/(b:ℝ) ∧
       ((D_b G b).toNat:ℝ)/(b:ℝ)≤1+tauStar H+n/(b:ℝ) := by
   dsimp only
   rw [anchor_graph_D_b H hn hNE hH b,ENat.toNat_natCast]
   exact anchor_ratio_bounds H hH hb
 
+/-- Positivity proof field for the ratio-limit graph. -/
+theorem anchor_graph_ratio_tendsto_positive_coordinates {n : ℕ} (_hn : 0<n) :
+    1≤n+1 := by
+  omega
+
 theorem anchor_graph_ratio_tendsto {n : ℕ} (H : Finset (Finset (Fin n)))
     (hn : 0<n) (hNE : H.Nonempty) (hH : ∀ S∈H,S.Nonempty) :
-    let G := separatedCutGraph (X:=ℕ) (by omega : 1≤n+1) (anchorCutFamily H hn hH)
+    let G := separatedCutGraph (X:=ℕ) (anchor_graph_ratio_tendsto_positive_coordinates hn) (anchorCutFamily H hn hH)
     Tendsto (fun b : ℕ=>((D_b G b).toNat:ℝ)/(b:ℝ)) atTop (𝓝 (1+tauStar H)) := by
   dsimp only
   apply Tendsto.congr' _ (anchor_ratio_tendsto H hH)

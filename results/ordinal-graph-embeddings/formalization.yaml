@@ -37,13 +37,19 @@ sources:
     note: "Theorem 39 and corollary, equal-target partition theorem, proved in the library."
 status:
   scope: >-
-    All numbered and supporting mathematical results are proved. The local release
-    candidate passed 4,789 warning-strict build jobs, all 474 named declaration
-    audits with only standard axioms (or none), and all 74 stock sandboxed
-    Comparator targets (56 principal and 18 proof-field support), including all
-    seven stages and Lean default kernel replay. The post-verification README
-    and metadata update does not change Lean source or Lake/Comparator inputs.
-    Hosted verification and Registry registration remain pending.
+    All numbered and supporting mathematical results are proved. The corrected
+    local release candidate passed 4,789 warning-strict build jobs, all 482 named
+    declaration audits with only standard axioms (or none), and all 74 stock
+    sandboxed Comparator targets (56 principal and 18 explicitly named proof-field
+    support), including all seven stages and Lean default kernel replay. Eight
+    generated proof-field names were replaced one-for-one by explicit theorems
+    of the same propositions and are included in the named audit. The fresh
+    Challenge source map contains all 74 targets, including the eight explicit
+    proof-field names, with corresponding solution source locations. This is a
+    local check, not a hosted renderer result. The Lake and dependency pins are
+    unchanged; the post-verification README and metadata update does not change
+    the verified Lean source or Comparator inputs. Corrected hosted verification
+    and Registry registration remain pending.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -62,7 +68,9 @@ review:
   status: "agent-reviewed"
   reviewers: ["Independent automated source and statement-fidelity reviewer"]
   notes: >-
-    Exact source replay and 474 named declaration audits independently checked the
-    completed project. The release candidate was freshly built, audited and
-    accepted by the stock sandboxed Comparator on all 74 selected statements.
-    No external human peer review or Registry decision is claimed.
+    The source correction was independently reviewed against the exact original
+    proof-field propositions and the unchanged mathematical statements. The
+    corrected release candidate was freshly built, audited on all 482 named
+    declarations, and accepted by the stock sandboxed Comparator on all 74
+    selected statements. All 74 targets have locations in the fresh Challenge
+    source map. No external human peer review or new Registry decision is claimed.

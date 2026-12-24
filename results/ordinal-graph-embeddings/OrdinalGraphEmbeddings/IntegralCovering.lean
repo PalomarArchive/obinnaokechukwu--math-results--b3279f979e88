@@ -346,12 +346,17 @@ theorem repeated_cut_maximum_with_edge {r : ℕ} (hr : 1≤r) (A : CutFamily r)
   ⟨fun _ h _=>D_b_le_tau h b,separatedCutGraph_inCutClass hr A,
     separatedCutGraph_has_edge hr A hA,separatedCutGraph_D_b hr A b⟩
 
+/-- The first old coordinate is outside the new singleton anchor. -/
+theorem anchorCut_zero_not_mem_last {n : ℕ} (hn : 0<n) :
+    (Fin.castSucc (⟨0,hn⟩ : Fin n)) ∉ ({Fin.last n} : Finset (Fin (n+1))) := by
+  simp; omega
+
 /-- Adjoin a single last coordinate, forcing that coordinate and every
 old hyperedge. All comparisons are on real cuts, with duplicates
 automatically removed by the finite family. -/
 def anchorCut {n : ℕ} (hn : 0<n) : CoordinateCut (n+1) :=
   coordinateCutOfSide {Fin.last n} (by simp)
-    ⟨Fin.castSucc ⟨0,hn⟩,Finset.mem_compl.mpr (by simp; omega)⟩
+    ⟨Fin.castSucc ⟨0,hn⟩,Finset.mem_compl.mpr (anchorCut_zero_not_mem_last hn)⟩
 
 def anchorMemberCut {n : ℕ} (E : Finset (Fin n)) (hE : E.Nonempty) :
     CoordinateCut (n+1) :=
@@ -440,9 +445,14 @@ theorem tau_b_anchor {n : ℕ} (H : Finset (Finset (Fin n))) (hn : 0<n)
     rw [←hzt,Fin.sum_univ_castSucc]
     omega
 
+/-- Positivity proof field for the anchored graph dimension. -/
+theorem anchor_graph_D_b_positive_coordinates {n : ℕ} (_hn : 0<n) :
+    1≤n+1 := by
+  omega
+
 theorem anchor_graph_D_b {n : ℕ} (H : Finset (Finset (Fin n))) (hn : 0<n)
     (hNE : H.Nonempty) (hH : ∀ E∈H,E.Nonempty) (b : ℕ) :
-    D_b (separatedCutGraph (X:=ℕ) (by omega : 1≤n+1) (anchorCutFamily H hn hH)) b =
+    D_b (separatedCutGraph (X:=ℕ) (anchor_graph_D_b_positive_coordinates hn) (anchorCutFamily H hn hH)) b =
       (b+tau_b H b:ℕ) := by
   rw [separatedCutGraph_D_b,tau_b_anchor H hn hNE hH b]
 

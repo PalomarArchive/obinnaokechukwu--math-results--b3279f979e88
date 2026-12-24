@@ -155,9 +155,20 @@ theorem odd_uniform_values {k : ℕ} (hk : 0<k) :
     push_cast [Nat.cast_sub (by omega : 1≤2*k)]
     ring
 
+/-- The total number of coordinates in the odd uniform graph is positive. -/
+theorem odd_uniform_graph_dimension_positive_coordinates {k : ℕ} :
+    1≤(2*k-1)+1 := by
+  omega
+
+/-- The old-coordinate count is positive in the odd uniform graph. -/
+theorem odd_uniform_graph_dimension_positive_uniform_size {k : ℕ} (hk : 0<k) :
+    0<2*k-1 := by
+  omega
+
 theorem odd_uniform_graph_dimension {k : ℕ} (hk : 0<k) :
-    D_b (separatedCutGraph (X:=ℕ) (by omega : 1≤(2*k-1)+1)
-      (anchorCutFamily (uniformFamily (2*k-1) k) (by omega) (uniform_member_nonempty hk))) 1 =
+    D_b (separatedCutGraph (X:=ℕ) (odd_uniform_graph_dimension_positive_coordinates (k:=k))
+      (anchorCutFamily (uniformFamily (2*k-1) k)
+        (odd_uniform_graph_dimension_positive_uniform_size hk) (uniform_member_nonempty hk))) 1 =
       (k+1:ℕ) := by
   rw [anchor_graph_D_b _ _ (uniform_nonempty (by omega)) _, (odd_uniform_values hk).1]
   norm_num [add_comm]
@@ -176,8 +187,9 @@ theorem odd_uniform_ratio {k : ℕ} (hk : 0<k) :
 
 open Filter Topology in
 theorem odd_uniform_graph_ratio {k : ℕ} (hk : 0<k) :
-    let G := separatedCutGraph (X:=ℕ) (by omega : 1≤(2*k-1)+1)
-      (anchorCutFamily (uniformFamily (2*k-1) k) (by omega) (uniform_member_nonempty hk))
+    let G := separatedCutGraph (X:=ℕ) (odd_uniform_graph_dimension_positive_coordinates (k:=k))
+      (anchorCutFamily (uniformFamily (2*k-1) k)
+        (odd_uniform_graph_dimension_positive_uniform_size hk) (uniform_member_nonempty hk))
     Tendsto (fun b : ℕ ↦ ((D_b G b).toNat:ℝ)/(b:ℝ))
       atTop (𝓝 (3-1/(k:ℝ))) := by
   dsimp only
@@ -221,8 +233,13 @@ theorem balanced_integral {k : ℕ} (hk : 0<k) :
   rw [balanced_sides hk,uniform_tau_one hk (by omega)]
   omega
 
+/-- Positive coordinate count in the balanced graph example. -/
+theorem balanced_graph_dimension_positive_coordinates {k : ℕ} (hk : 0<k) :
+    1≤2*k := by
+  omega
+
 theorem balanced_graph_dimension {k : ℕ} (hk : 0<k) :
-    D_b (separatedCutGraph (X:=ℕ) (by omega : 1≤2*k) (balancedCuts k)) 1=(k+1:ℕ) := by
+    D_b (separatedCutGraph (X:=ℕ) (balanced_graph_dimension_positive_coordinates hk) (balancedCuts k)) 1=(k+1:ℕ) := by
   rw [separatedCutGraph_D_b,balanced_integral hk]
 
 
@@ -269,7 +286,7 @@ theorem full_fractional {r : ℕ} (hr : 2≤r) :
 /-- In the balanced family the original dimension grows without bound
 even though its fractional value remains 2. -/
 theorem balanced_unbounded : ∀ M : ℕ, ∃ k, ∃ hk : 0<k,
-    M < D_b (separatedCutGraph (X:=ℕ) (by omega : 1≤2*k) (balancedCuts k)) 1 ∧
+    M < D_b (separatedCutGraph (X:=ℕ) (balanced_graph_dimension_positive_coordinates hk) (balancedCuts k)) 1 ∧
     tauStar (cutSides (balancedCuts k))=2 := by
   intro M
   refine ⟨M+1,by omega,?_,balanced_fractional (by omega)⟩

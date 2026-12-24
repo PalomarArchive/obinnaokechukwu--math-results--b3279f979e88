@@ -480,9 +480,14 @@ theorem repeated_comparison_iff_deletion {V : Type u} (G : SimpleGraph V)
         (comparisonSide orders x y \ deleted).Nonempty := by
   sorry
 
+/-- The first old coordinate is outside the new singleton anchor. -/
+theorem anchorCut_zero_not_mem_last {n : ℕ} (hn : 0<n) :
+    (Fin.castSucc (⟨0,hn⟩ : Fin n)) ∉ ({Fin.last n} : Finset (Fin (n+1))) := by
+  sorry
+
 @[expose] def anchorCut {n : ℕ} (hn : 0<n) : CoordinateCut (n+1) :=
   coordinateCutOfSide {Fin.last n} (by simp)
-    ⟨Fin.castSucc ⟨0,hn⟩,Finset.mem_compl.mpr (by simp; omega)⟩
+    ⟨Fin.castSucc ⟨0,hn⟩,Finset.mem_compl.mpr (anchorCut_zero_not_mem_last hn)⟩
 
 @[expose] def anchorMemberCut {n : ℕ} (E : Finset (Fin n)) (hE : E.Nonempty) :
     CoordinateCut (n+1) :=
@@ -501,9 +506,14 @@ noncomputable def transversalNumber {V : Type u} (H : Finset (Finset V))
     [DecidableEq V] : ℕ :=
   sInf {t | ∃ S : Finset V,(∀ E∈H,(E∩S).Nonempty) ∧ S.card=t}
 
+/-- Positivity proof field for the anchored graph dimension. -/
+theorem anchor_graph_D_b_positive_coordinates {n : ℕ} (_hn : 0<n) :
+    1≤n+1 := by
+  sorry
+
 theorem anchor_graph_D_b {n : ℕ} (H : Finset (Finset (Fin n))) (hn : 0<n)
     (hNE : H.Nonempty) (hH : ∀ E∈H,E.Nonempty) (b : ℕ) :
-    D_b (separatedCutGraph (X:=ℕ) (by omega : 1≤n+1) (anchorCutFamily H hn hH)) b =
+    D_b (separatedCutGraph (X:=ℕ) (anchor_graph_D_b_positive_coordinates hn) (anchorCutFamily H hn hH)) b =
       (b+tau_b H b:ℕ) := by
   sorry
 
@@ -540,19 +550,28 @@ theorem tau_b_div_tendsto (H : Finset (Finset V)) (hH : ∀ S∈H,S.Nonempty) :
 
 end Fractional
 
+/-- Positivity proof field for the ratio-bound graph, retaining
+the original implicit multiplicity index. -/
+theorem anchor_graph_ratio_bounds_positive_coordinates {n : ℕ} (_hn : 0<n)
+    {_b : ℕ} : 1≤n+1 := by
+  sorry
+
 theorem anchor_graph_ratio_bounds {n : ℕ} (H : Finset (Finset (Fin n)))
     (hn : 0<n) (hNE : H.Nonempty) (hH : ∀ S∈H,S.Nonempty) {b : ℕ} (hb : 0<b) :
-    let G := separatedCutGraph (X:=ℕ) (by omega : 1≤n+1) (anchorCutFamily H hn hH)
+    let G := separatedCutGraph (X:=ℕ)
+      (@anchor_graph_ratio_bounds_positive_coordinates n hn b) (anchorCutFamily H hn hH)
     1+tauStar H≤((D_b G b).toNat:ℝ)/(b:ℝ) ∧
       ((D_b G b).toNat:ℝ)/(b:ℝ)≤1+tauStar H+n/(b:ℝ) := by
   sorry
 
-theorem anchor_graph_ratio_tendsto._proof_2 {n : ℕ} (hn : 0<n) : 1≤n+1 := by
+/-- Positivity proof field for the ratio-limit graph. -/
+theorem anchor_graph_ratio_tendsto_positive_coordinates {n : ℕ} (_hn : 0<n) :
+    1≤n+1 := by
   sorry
 
 theorem anchor_graph_ratio_tendsto {n : ℕ} (H : Finset (Finset (Fin n)))
     (hn : 0<n) (hNE : H.Nonempty) (hH : ∀ S∈H,S.Nonempty) :
-    let G := separatedCutGraph (X:=ℕ) (anchor_graph_ratio_tendsto._proof_2 hn) (anchorCutFamily H hn hH)
+    let G := separatedCutGraph (X:=ℕ) (anchor_graph_ratio_tendsto_positive_coordinates hn) (anchorCutFamily H hn hH)
     Tendsto (fun b : ℕ=>((D_b G b).toNat:ℝ)/(b:ℝ)) atTop (𝓝 (1+tauStar H)) := by
   sorry
 
@@ -598,10 +617,17 @@ theorem indexedSide_complement_nonempty {r n : ℕ} {A : CutFamily r} (hn : 0<n)
     (indexedSide R)ᶜ.Nonempty := by
   sorry
 
+/-- An attached rectangular side is nonempty. This is the explicit
+proof field used in the literal tensor cut. -/
+theorem tensorCuts_side_nonempty {r : ℕ} (A : CutFamily r) (n : ℕ)
+    (R : ↥(rectangles (cutSides A) n)) :
+    (indexedSide R.val).Nonempty := by
+  sorry
+
 @[expose] def tensorCuts {r : ℕ} (A : CutFamily r) (n : ℕ) (hn : 0<n) : CutFamily (r^n) :=
   (rectangles (cutSides A) n).attach.image (fun R=>
     coordinateCutOfSide (indexedSide R.val)
-      (indexedSide_nonempty (rectangles_nonempty_edges (cutSides_nonempty_members A) n _ R.property))
+      (tensorCuts_side_nonempty A n R)
       (indexedSide_complement_nonempty hn R.property))
 
 def tensorMap {r s n : ℕ} (phi : Fin s→Fin r) : Fin (s^n)→Fin (r^n) :=
@@ -657,25 +683,42 @@ theorem odd_uniform_values {k : ℕ} (hk : 0<k) :
       tauStar (uniformFamily (2*k-1) k)=(2*(k:ℝ)-1)/(k:ℝ) := by
   sorry
 
+/-- The total number of coordinates in the odd uniform graph is positive. -/
+theorem odd_uniform_graph_dimension_positive_coordinates {k : ℕ} :
+    1≤(2*k-1)+1 := by
+  sorry
+
+/-- The old-coordinate count is positive in the odd uniform graph. -/
+theorem odd_uniform_graph_dimension_positive_uniform_size {k : ℕ} (hk : 0<k) :
+    0<2*k-1 := by
+  sorry
+
 theorem odd_uniform_graph_dimension {k : ℕ} (hk : 0<k) :
-    D_b (separatedCutGraph (X:=ℕ) (by omega : 1≤(2*k-1)+1)
-      (anchorCutFamily (uniformFamily (2*k-1) k) (by omega) (uniform_member_nonempty hk))) 1 =
+    D_b (separatedCutGraph (X:=ℕ) (odd_uniform_graph_dimension_positive_coordinates (k:=k))
+      (anchorCutFamily (uniformFamily (2*k-1) k)
+        (odd_uniform_graph_dimension_positive_uniform_size hk) (uniform_member_nonempty hk))) 1 =
       (k+1:ℕ) := by
   sorry
 
 theorem odd_uniform_graph_ratio {k : ℕ} (hk : 0<k) :
-    let G := separatedCutGraph (X:=ℕ) (by omega : 1≤(2*k-1)+1)
-      (anchorCutFamily (uniformFamily (2*k-1) k) (by omega) (uniform_member_nonempty hk))
+    let G := separatedCutGraph (X:=ℕ) (odd_uniform_graph_dimension_positive_coordinates (k:=k))
+      (anchorCutFamily (uniformFamily (2*k-1) k)
+        (odd_uniform_graph_dimension_positive_uniform_size hk) (uniform_member_nonempty hk))
     Tendsto (fun b : ℕ ↦ ((D_b G b).toNat:ℝ)/(b:ℝ))
       atTop (𝓝 (3-1/(k:ℝ))) := by
   sorry
 
+/-- Positive coordinate count in the balanced graph example. -/
+theorem balanced_graph_dimension_positive_coordinates {k : ℕ} (hk : 0<k) :
+    1≤2*k := by
+  sorry
+
 theorem balanced_graph_dimension {k : ℕ} (hk : 0<k) :
-    D_b (separatedCutGraph (X:=ℕ) (by omega : 1≤2*k) (balancedCuts k)) 1=(k+1:ℕ) := by
+    D_b (separatedCutGraph (X:=ℕ) (balanced_graph_dimension_positive_coordinates hk) (balancedCuts k)) 1=(k+1:ℕ) := by
   sorry
 
 theorem balanced_unbounded : ∀ M : ℕ, ∃ k, ∃ hk : 0<k,
-    M < D_b (separatedCutGraph (X:=ℕ) (by omega : 1≤2*k) (balancedCuts k)) 1 ∧
+    M < D_b (separatedCutGraph (X:=ℕ) (balanced_graph_dimension_positive_coordinates hk) (balancedCuts k)) 1 ∧
     tauStar (cutSides (balancedCuts k))=2 := by
   sorry
 

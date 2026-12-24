@@ -376,10 +376,18 @@ theorem indexedSide_complement_nonempty {r n : ℕ} {A : CutFamily r} (hn : 0<n)
   rw [indexedSide_mem,Equiv.symm_apply_apply]
   exact fun h=>Finset.disjoint_left.mp hd h hx
 
+/-- An attached rectangular side is nonempty. This is the explicit
+proof field used in the literal tensor cut. -/
+theorem tensorCuts_side_nonempty {r : ℕ} (A : CutFamily r) (n : ℕ)
+    (R : ↥(rectangles (cutSides A) n)) :
+    (indexedSide R.val).Nonempty := by
+  exact indexedSide_nonempty
+    (rectangles_nonempty_edges (cutSides_nonempty_members A) n _ R.property)
+
 def tensorCuts {r : ℕ} (A : CutFamily r) (n : ℕ) (hn : 0<n) : CutFamily (r^n) :=
   (rectangles (cutSides A) n).attach.image (fun R=>
     coordinateCutOfSide (indexedSide R.val)
-      (indexedSide_nonempty (rectangles_nonempty_edges (cutSides_nonempty_members A) n _ R.property))
+      (tensorCuts_side_nonempty A n R)
       (indexedSide_complement_nonempty hn R.property))
 
 theorem tensorCuts_cut_iff {r n : ℕ} {A : CutFamily r} (hn : 0<n)

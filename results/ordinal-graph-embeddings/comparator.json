@@ -68,14 +68,14 @@
     "OrdinalGraphEmbeddings.TensorCovering.indexedSide_nonempty",
     "OrdinalGraphEmbeddings.TensorCovering.indexedSide_complement_nonempty",
     "OrdinalGraphEmbeddings.TensorExamples.uniform_member_nonempty",
-    "OrdinalGraphEmbeddings.anchor_graph_ratio_tendsto._proof_2",
-    "OrdinalGraphEmbeddings.TensorCovering.tensorCuts._proof_1",
-    "OrdinalGraphEmbeddings.TensorExamples.balanced_graph_dimension._proof_2",
-    "OrdinalGraphEmbeddings.anchorCut._proof_3",
-    "OrdinalGraphEmbeddings.TensorExamples.odd_uniform_graph_dimension._proof_2",
-    "OrdinalGraphEmbeddings.TensorExamples.odd_uniform_graph_dimension._proof_4",
-    "OrdinalGraphEmbeddings.anchor_graph_ratio_bounds._proof_2",
-    "OrdinalGraphEmbeddings.anchor_graph_D_b._proof_2"
+    "OrdinalGraphEmbeddings.anchor_graph_ratio_tendsto_positive_coordinates",
+    "OrdinalGraphEmbeddings.TensorCovering.tensorCuts_side_nonempty",
+    "OrdinalGraphEmbeddings.TensorExamples.balanced_graph_dimension_positive_coordinates",
+    "OrdinalGraphEmbeddings.anchorCut_zero_not_mem_last",
+    "OrdinalGraphEmbeddings.TensorExamples.odd_uniform_graph_dimension_positive_coordinates",
+    "OrdinalGraphEmbeddings.TensorExamples.odd_uniform_graph_dimension_positive_uniform_size",
+    "OrdinalGraphEmbeddings.anchor_graph_ratio_bounds_positive_coordinates",
+    "OrdinalGraphEmbeddings.anchor_graph_D_b_positive_coordinates"
   ],
   "permitted_axioms": [
     "propext",
