@@ -1,0 +1,38 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SimultaneousPatience.simultaneous_patience_limit",
+    "SimultaneousPatience.prescribed_rank_local_rate",
+    "SimultaneousPatience.simultaneous_patience_midpoint",
+    "SimultaneousPatience.simultaneous_all_rank_profile",
+    "SimultaneousPatience.fair_logarithmic_law",
+    "SimultaneousPatience.fair_root_limit",
+    "SimultaneousPatience.voting_limit",
+    "SimultaneousPatience.primitive_matrix_of_sign_orth",
+    "SimultaneousPatience.all_bimatrix_logarithmic_law",
+    "SimultaneousPatience.inverse_grid_local_rate",
+    "SimultaneousPatience.least_bias_root_limit",
+    "SimultaneousPatience.dyadic_sharp_rank_one",
+    "SimultaneousPatience.extension_not_constant_sum_equivalent",
+    "SimultaneousPatience.prescribed_rank_sharp_of_ternary",
+    "SimultaneousPatience.fair_sharp_of_ternary",
+    "SimultaneousPatience.bias_sharp_of_ternary",
+    "SimultaneousPatience.voting_sharp_of_ternary",
+    "SimultaneousPatience.bimatrix_sharp_of_ternary",
+    "SimultaneousPatience.worst_denominator_bits_sharp_of_ternary",
+    "SimultaneousPatience.worst_probability_spread_sharp_of_ternary",
+    "SimultaneousPatience.prescribed_rank_sharp",
+    "SimultaneousPatience.fair_sharp",
+    "SimultaneousPatience.bias_sharp",
+    "SimultaneousPatience.voting_sharp",
+    "SimultaneousPatience.bimatrix_sharp",
+    "SimultaneousPatience.worst_denominator_bits_sharp",
+    "SimultaneousPatience.worst_probability_spread_sharp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

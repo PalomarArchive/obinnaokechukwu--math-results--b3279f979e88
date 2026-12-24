@@ -31,3 +31,11 @@ __pycache__/
 *.log
 *.out
 *.synctex.gz
+
+# Exact vendored source license and provenance required by simultaneous patience.
+!/results/simultaneous-patience/OAI/LICENSE
+!/results/simultaneous-patience/OAI/PROVENANCE.md
+!/results/simultaneous-patience/NASH-UPSTREAM-LICENSE
+!/results/simultaneous-patience/NASH-PROVENANCE.md
+!/results/simultaneous-patience/UPSTREAM-BUTSON-LICENSE
+!/results/simultaneous-patience/BUTSON-PROVENANCE.md

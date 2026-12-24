@@ -1,0 +1,5 @@
+# Finite bimatrix Nash existence
+
+The adapted fixed-point proof is from [Math_XMUM/Brouwer, commit 0733484a2d5abc562d22dadd403e8a9006730448](https://github.com/math-xmum/Brouwer/tree/0733484a2d5abc562d22dadd403e8a9006730448), MIT © 2025 Math_XMUM. All seven adapted sources carry the unchanged license, also retained as [NASH-UPSTREAM-LICENSE](NASH-UPSTREAM-LICENSE). For the mathematical exposition see [Lyu and Li, Formalizing Scarf, Brouwer, and Nash in Lean](https://arxiv.org/abs/2607.05987).
+
+Upstream Scarf.lean contributes the four dependency-ordered NashScarf modules; Simplex.lean, Brouwer.lean and Brouwer_product.lean contribute NashSimplex, NashBrouwer and NashProduct. Paper-local NashResponse and NashBimatrix are new. Upstream's Lean 4.35.0 sources were adapted to the pinned Lean 4.37.1 and Mathlib. No upstream build scripts, binaries or axiomatized fixed point/Nash existence were used. The square theorem requires n>0 and two real n×n matrices, and makes no positivity, integrality, rescaling, uniqueness or zero-sum assumption.

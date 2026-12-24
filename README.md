@@ -10,6 +10,7 @@ One self-contained Lean project per paper or result.
 | 4 | 2026-12-19 | Improved zero-error bounds for the binary adder channel<br>Lean: [Code](results/binary-adder-zero-error-bounds/), [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000121&version=1) · Paper: [Hexagon](https://hexagonmath.org/2612.03442v1) | [Lindström (1969)](https://doi.org/10.1016/S0021-9800(69)80038-4) |
 | 5 | 2026-12-19 | Every orientation can be forced at the minimum Wiener index<br>Lean: [Code](results/wiener-orientations/), [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000125&version=1) · Paper: [Hexagon](https://hexagonmath.org/2612.03268v1) | [Knor et al. (2016)](https://doi.org/10.1016/j.amc.2015.10.033) |
 | 6 | 2026-12-19 | Positive square energy above the unicyclic threshold<br>Lean: [Code](results/positive-square-energy/), [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000127&version=1) · Paper: [Hexagon](https://hexagonmath.org/2612.03850v2) | [Akbari et al. (2025)](https://arxiv.org/abs/2506.07264) |
+| 7 | 2026-12-24 | Simultaneous patience in matrix games<br>Lean: [Code](results/simultaneous-patience/) · Paper: [Hexagon](https://hexagonmath.org/2612.05818v1) | [Hansen et al. (2013)](https://doi.org/10.1016/j.dam.2013.05.008) |
 
 Use the [result template](RESULT-TEMPLATE.md) for every project, and the
 [pre-commit checklist](PRE-COMMIT.md) before every commit.
