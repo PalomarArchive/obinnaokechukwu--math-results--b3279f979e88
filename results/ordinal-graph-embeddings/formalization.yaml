@@ -64,9 +64,9 @@ automation:
   methods:
     - method: "agent"
       models: []
-      framework: "ChatGPT Dot"
+      framework: "AI"
       tool_setup: >-
-        ChatGPT Dot assisted the translation of mathematical statements into
+        AI assisted the translation of mathematical statements into
         Lean, development and repair of Lean proof scripts, and iterative
         local build, named axiom audit, stock sandboxed Comparator, and
         release-verification work. A distinct automated reviewer performed
