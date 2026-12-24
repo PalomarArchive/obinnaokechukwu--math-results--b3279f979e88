@@ -270,7 +270,7 @@ public theorem fair_sharp_of_ternary (h : TernaryFriable) {C : ℝ} (hC : 0<C) :
       |Real.log (R q N).toReal-(N:ℝ)/2*Real.log ((q:ℝ)*Real.sqrt N)| ≤ K*Real.sqrt (N:ℝ)*(Real.log (2*N))^2 := by
   simpa only [F_eq, R_eq, Patience.Fair.fairMain] using Patience.Sharp.fair_sharp_of_ternary h hC
 
-/-- The sharp least-bias law is conditional; the root limit above is not. -/
+/-- This is the conditional version of the sharp least-bias law. See `bias_sharp` for the unconditional sharp logarithmic law. -/
 public theorem bias_sharp_of_ternary (h : TernaryFriable) {C : ℝ} (hC : 0<C) :
     ∃ K : ℝ, 0<K ∧ ∀ᶠ N : ℕ in atTop, ∀ q : ℕ, 0<q → (q:ℝ)≤(N:ℝ)^C →
       |Real.log ((Delta q N)⁻¹)-phi q N| ≤ K*(Real.log (2*(N:ℝ)))^2 := by

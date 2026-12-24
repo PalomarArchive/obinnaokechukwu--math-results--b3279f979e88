@@ -3,7 +3,8 @@ project:
   name: "Simultaneous patience in matrix games"
   description: >-
     Lean formalization of simultaneous patience in square grid games, the
-    prescribed-rank rates and simultaneous all-rank profile, asymptotic fair
+    prescribed-rank extrema and single-game all-rank additive logarithmic
+    profile, asymptotic fair
     reachability and voting limits, binary bimatrix rates, the primitive
     matrix construction, finite inverse and bias extrema, sharp dyadic
     rates, denominator bit lengths, and positive-probability spread.
@@ -29,6 +30,16 @@ sources:
     type: "preprint"
     location: "https://hexagonmath.org/2612.00445v3"
     relationship: "background"
+related_formalizations:
+  - id: "https://github.com/sashakolpakov/butson_towers/tree/6e57f674312be145bea45dc99ca57f6bf7a66183/formal"
+    relationship: "adapts"
+    note: "Ports the 26-module transitive local-import closure of ShortIntervalIteratedLogs.lean, preserving its Hadamard-order target and arithmetic input; MIT notice and port details are retained in BUTSON-PROVENANCE.md."
+  - id: "https://github.com/math-xmum/Brouwer/tree/0733484a2d5abc562d22dadd403e8a9006730448"
+    relationship: "adapts"
+    note: "Adapts the Scarf, simplex and Brouwer fixed-point developments used to prove finite bimatrix Nash existence; seven adapted modules retain the MIT notice and NASH-PROVENANCE.md records the changes."
+  - id: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2"
+    relationship: "adapts"
+    note: "Ports the 201-module import closure of the primitive real Dirichlet L-zero gap theorem, used in the genuine ternary smooth-number argument; OAI/PROVENANCE.md records the Apache-2.0 source and compatibility changes."
 status:
   scope: >-
     27 mathematical Comparator targets, including seven retained conditional
