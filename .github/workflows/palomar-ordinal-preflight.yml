@@ -1,0 +1,16 @@
+name: One-time Palomar ordinal preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@ddcc35916cb3ba495cec18927839d9370e07e5b3
+    with:
+      repository: obinnaokechukwu/math-results
+      commit: a2dc6ff21e0be5d74276f75b33c786ab5542be08
+      pipeline_commit: ddcc35916cb3ba495cec18927839d9370e07e5b3
+      request_id: ordinal26001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"results/ordinal-graph-embeddings","comparator_config_path":"results/ordinal-graph-embeddings/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
