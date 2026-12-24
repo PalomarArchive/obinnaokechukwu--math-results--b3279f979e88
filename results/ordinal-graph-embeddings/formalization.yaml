@@ -33,8 +33,13 @@ sources:
     authors: ["P. Erdős", "R. Rado"]
     type: "article"
     location: "https://doi.org/10.1090/S0002-9904-1956-10036-0"
-    relationship: "background"
-    note: "Theorem 39 and corollary, equal-target partition theorem, proved in the library."
+    relationship: "formalizes"
+    note: >-
+      Theorem 39 and its corollary (pp. 467–470) supply the equal-target
+      partition result formalized as erdosRado. The Lean proof adapts the
+      authors' transfinite greedy branch and terminating colour-table
+      construction to total finite-set colourings with the arity restricted
+      in the induction.
 status:
   scope: >-
     All numbered and supporting mathematical results are proved. The corrected
@@ -47,9 +52,11 @@ status:
     Challenge source map contains all 74 targets, including the eight explicit
     proof-field names, with corresponding solution source locations. This is a
     local check, not a hosted renderer result. The Lake and dependency pins are
-    unchanged; the post-verification README and metadata update does not change
-    the verified Lean source or Comparator inputs. Corrected hosted verification
-    and Registry registration remain pending.
+    unchanged. The hosted mechanical and Challenge renderability checks passed
+    for proof snapshot 8625f7cc2587432bb590820a3997bcd18d992881. Subsequent review
+    requested narrative and metadata clarifications; this revision changes
+    neither the verified Lean source nor Comparator inputs. Review and
+    registration of the revised snapshot remain pending.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -58,7 +65,13 @@ automation:
     - method: "agent"
       models: []
       framework: "ChatGPT Dot"
-      tool_setup: "Lean/Lake builds, independent source-fidelity review, exact named axiom audits, and stock sandboxed Comparator."
+      tool_setup: >-
+        ChatGPT Dot assisted the translation of mathematical statements into
+        Lean, development and repair of Lean proof scripts, and iterative
+        local build, named axiom audit, stock sandboxed Comparator, and
+        release-verification work. A distinct automated reviewer performed
+        source and statement-fidelity review; that review was separate from
+        the statement and proof development.
 fidelity:
   divergences: >-
     All numbered and supporting mathematical results are proved. The repeated-comparison
@@ -73,4 +86,8 @@ review:
     corrected release candidate was freshly built, audited on all 482 named
     declarations, and accepted by the stock sandboxed Comparator on all 74
     selected statements. All 74 targets have locations in the fresh Challenge
-    source map. No external human peer review or new Registry decision is claimed.
+    source map. The separate automated review checked fidelity against the
+    source statements; it is not independent human peer review. Hosted
+    mechanical verification and renderability passed for the cited proof
+    snapshot, and the later narrative review requested the clarifications in
+    this revision. No new review outcome or Registry registration is claimed.
