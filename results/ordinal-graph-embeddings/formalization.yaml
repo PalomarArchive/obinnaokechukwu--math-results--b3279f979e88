@@ -1,0 +1,68 @@
+version: "v0.4"
+project:
+  name: "Embeddings and edge colourings of ordinal product graphs"
+  description: >-
+    The ordinal-product hierarchy, arbitrary-palette forcing, graph-host thresholds,
+    and repeated-comparison and tensor covering results.
+  authors: ["Obinna Okechukwu"]
+  responsible_maintainers: ["Obinna Okechukwu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["05C63", "03E02", "05C55", "05D10"]
+sources:
+  - title: "Embeddings and edge colourings of ordinal product graphs"
+    authors: ["Obinna Okechukwu"]
+    type: "paper"
+    id: "hexagon:2612.05042v1"
+    location: "https://hexagonmath.org/2612.05042v1"
+    license: "HEX 1.0"
+    relationship: "formalizes"
+  - title: "Problems and results in finite and infinite combinatorial analysis"
+    authors: ["P. Erdős", "A. Hajnal"]
+    type: "article"
+    location: "https://www.renyi.hu/~p_erdos/1970-16.pdf#page=7"
+    relationship: "background"
+    note: "Original ordinal-product embedding question on p. 121, and Galvin–Ramsey questions on pp. 118 and 121–122."
+  - title: "On decomposition of graphs"
+    authors: ["P. Erdős", "A. Hajnal"]
+    type: "article"
+    location: "https://doi.org/10.1007/BF02280296"
+    relationship: "background"
+  - title: "A partition calculus in set theory"
+    authors: ["P. Erdős", "R. Rado"]
+    type: "article"
+    location: "https://doi.org/10.1090/S0002-9904-1956-10036-0"
+    relationship: "background"
+    note: "Theorem 39 and corollary, equal-target partition theorem, proved in the library."
+status:
+  scope: >-
+    All numbered and supporting mathematical results are proved. The local release
+    candidate passed 4,789 warning-strict build jobs, all 474 named declaration
+    audits with only standard axioms (or none), and all 74 stock sandboxed
+    Comparator targets (56 principal and 18 proof-field support), including all
+    seven stages and Lean default kernel replay. The post-verification README
+    and metadata update does not change Lean source or Lake/Comparator inputs.
+    Hosted verification and Registry registration remain pending.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "ChatGPT Dot"
+      tool_setup: "Lean/Lake builds, independent source-fidelity review, exact named axiom audits, and stock sandboxed Comparator."
+fidelity:
+  divergences: >-
+    All numbered and supporting mathematical results are proved. The repeated-comparison
+    full-product formula assumes r ≥ 2 as required by its edge-bearing domain;
+    the positive-dimension theorem covers r = 1. No mathematical divergence.
+review:
+  status: "agent-reviewed"
+  reviewers: ["Independent automated source and statement-fidelity reviewer"]
+  notes: >-
+    Exact source replay and 474 named declaration audits independently checked the
+    completed project. The release candidate was freshly built, audited and
+    accepted by the stock sandboxed Comparator on all 74 selected statements.
+    No external human peer review or Registry decision is claimed.

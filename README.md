@@ -11,6 +11,7 @@ One self-contained Lean project per paper or result.
 | 5 | 2026-12-19 | Every orientation can be forced at the minimum Wiener index<br>Lean: [Code](results/wiener-orientations/), [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000125&version=1) · Paper: [Hexagon](https://hexagonmath.org/2612.03268v1) | [Knor et al. (2016)](https://doi.org/10.1016/j.amc.2015.10.033) |
 | 6 | 2026-12-19 | Positive square energy above the unicyclic threshold<br>Lean: [Code](results/positive-square-energy/), [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000127&version=1) · Paper: [Hexagon](https://hexagonmath.org/2612.03850v2) | [Akbari et al. (2025)](https://arxiv.org/abs/2506.07264) |
 | 7 | 2026-12-24 | Simultaneous patience in matrix games<br>Lean: [Code](results/simultaneous-patience/) · Paper: [Hexagon](https://hexagonmath.org/2612.05818v1) | [Hansen et al. (2013)](https://doi.org/10.1016/j.dam.2013.05.008) |
+| 8 | 2026-12-24 | Embeddings and edge colourings of ordinal product graphs<br>Lean: [Code](results/ordinal-graph-embeddings/) · Paper: [Hexagon](https://hexagonmath.org/2612.05042v1) | [Erdős–Hajnal (1970)](https://www.renyi.hu/~p_erdos/1970-16.pdf#page=7) |
 
 Use the [result template](RESULT-TEMPLATE.md) for every project, and the
 [pre-commit checklist](PRE-COMMIT.md) before every commit.

@@ -1,0 +1,45 @@
+module
+public import OrdinalGraphEmbeddings.Product
+public import OrdinalGraphEmbeddings.AlternatingWalk
+public import OrdinalGraphEmbeddings.InfiniteRamsey
+public import OrdinalGraphEmbeddings.OutputColor
+public import OrdinalGraphEmbeddings.SortedArcs
+public import OrdinalGraphEmbeddings.Hierarchy
+public import OrdinalGraphEmbeddings.FiniteUnions
+public import OrdinalGraphEmbeddings.MarkedFibres
+
+public import OrdinalGraphEmbeddings.DecisiveCoordinates
+public import OrdinalGraphEmbeddings.OneCoordinateHost
+public import OrdinalGraphEmbeddings.FiniteCuts
+public import OrdinalGraphEmbeddings.CutNecessity
+public import OrdinalGraphEmbeddings.FullCuts
+
+public import OrdinalGraphEmbeddings.ErdosRado
+public import OrdinalGraphEmbeddings.FiniteCutTable
+public import OrdinalGraphEmbeddings.FullCutClass
+public import OrdinalGraphEmbeddings.HostThreshold
+public import OrdinalGraphEmbeddings.Interface
+public import OrdinalGraphEmbeddings.PaletteRamsey
+public import OrdinalGraphEmbeddings.SeparatedOrderGeometry
+
+public import OrdinalGraphEmbeddings.CutSufficiency
+public import OrdinalGraphEmbeddings.HostRamsey
+public import OrdinalGraphEmbeddings.PaletteExamples
+public import OrdinalGraphEmbeddings.PositiveDimensions
+
+public import OrdinalGraphEmbeddings.FractionalCovering
+public import OrdinalGraphEmbeddings.IntegralCovering
+public import OrdinalGraphEmbeddings.TensorCovering
+public import OrdinalGraphEmbeddings.TensorExamples
+
+public import OrdinalGraphEmbeddings.ComparisonDimension
+public import OrdinalGraphEmbeddings.CoveringGame
+public import OrdinalGraphEmbeddings.GeometryCorollaries
+public import OrdinalGraphEmbeddings.PalettePartitions
+
+public import OrdinalGraphEmbeddings.GalvinDecomposition
+public import OrdinalGraphEmbeddings.HostPositiveDimensions
+
+/-! # Ordinal graph embeddings
+
+Product graphs, separated arcs, infinite Ramsey, the strict ordinal hierarchy, and finite-unions threshold combinatorics. -/
